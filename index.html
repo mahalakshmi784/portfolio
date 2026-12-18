@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kavya Chadalawada | Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container">
+      <a href="#home" class="logo">Portfolio<span>.</span></a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          🌙
+        </button>
+        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-content">
+        <p class="hero-greeting">Hello, I'm</p>
+        <h1 class="hero-title">Kavya Chadalawada</h1>
+        <p class="hero-subtitle">Frontend Developer &amp; UI Enthusiast</p>
+        <p class="hero-description">
+          I build clean, responsive, and accessible web applications using HTML, CSS, and JavaScript.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am a passionate web developer focused on crafting intuitive user interfaces and
+              smooth web experiences. I enjoy turning ideas into reality through clean code and
+              thoughtful design.
+            </p>
+            <p>
+              When I'm not coding, I like exploring new web technologies, learning design patterns,
+              and building small side projects to sharpen my skills.
+            </p>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <h3>10+</h3>
+              <p>Projects Built</p>
+            </div>
+            <div class="stat-card">
+              <h3>3+</h3>
+              <p>Core Technologies</p>
+            </div>
+            <div class="stat-card">
+              <h3>100%</h3>
+              <p>Responsive Design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>HTML5</h3>
+            <p>Semantic markup, accessibility, and SEO-friendly structure.</p>
+          </div>
+          <div class="skill-card">
+            <h3>CSS3</h3>
+            <p>Flexbox, Grid, custom properties, and responsive layouts.</p>
+          </div>
+          <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>DOM manipulation, ES6+, async/await, and interactive UI.</p>
+          </div>
+          <div class="skill-card">
+            <h3>Git &amp; GitHub</h3>
+            <p>Version control, branching, and collaborative workflows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="filter-buttons" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web App</button>
+          <button class="filter-btn" data-filter="ui">UI Design</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="web">
+            <div class="project-body">
+              <span class="project-tag">Web App</span>
+              <h3>Task Tracker</h3>
+              <p>A lightweight to-do application with local storage persistence and task filtering.</p>
+              <div class="project-links">
+                <a href="#projects" class="text-link">Live Demo →</a>
+                <a href="#projects" class="text-link">Source Code →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <div class="project-body">
+              <span class="project-tag">UI Design</span>
+              <h3>Landing Page</h3>
+              <p>A modern, responsive product landing page built with CSS Grid and Flexbox.</p>
+              <div class="project-links">
+                <a href="#projects" class="text-link">Live Demo →</a>
+                <a href="#projects" class="text-link">Source Code →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-body">
+              <span class="project-tag">Web App</span>
+              <h3>Weather Dashboard</h3>
+              <p>An interactive weather forecast interface with city search and dynamic icons.</p>
+              <div class="project-links">
+                <a href="#projects" class="text-link">Live Demo →</a>
+                <a href="#projects" class="text-link">Source Code →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+      <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Kavya Chadalawada. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
