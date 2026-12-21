@@ -10,55 +10,31 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('portfolio-theme', next);
 });
 
-// Toast Helper
-const toastEl = document.getElementById('toast');
-let toastTimer;
+// Initialize Bootstrap Tooltips & Toast
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
+const liveToast = new bootstrap.Toast(document.getElementById('liveToast'), { delay: 2600 });
+const toastBody = document.getElementById('toastBody');
 function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  toastBody.textContent = msg;
+  liveToast.show();
 }
 
-// 2. Desktop Custom Cursor Ring & Magnetic Hover
-const cursorRing = document.getElementById('cursorRing');
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  window.addEventListener('mousemove', (e) => {
-    cursorRing.style.left = `${e.clientX}px`;
-    cursorRing.style.top = `${e.clientY}px`;
-  });
-
-  document.querySelectorAll('.magnetic').forEach((btn) => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
-      const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-    });
-  });
-}
-
-// 3. Scroll Progress, Navbar State, Active Section & Back-to-Top
-const navbarWrap = document.getElementById('navbar');
+// 2. Scroll Progress, Active Nav & Back-to-Top
 const scrollProgress = document.getElementById('scrollProgress');
 const scrollTopBtn = document.getElementById('scrollTopBtn');
 const footerTopBtn = document.getElementById('footerTopBtn');
 
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
-  navbarWrap.classList.toggle('scrolled', y > 40);
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   scrollProgress.style.width = `${docHeight > 0 ? (y / docHeight) * 100 : 0}%`;
-  scrollTopBtn.classList.toggle('visible', y > 420);
+  scrollTopBtn.classList.toggle('visible', y > 400);
 });
 
 scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 footerTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-const navLinks = document.querySelectorAll('.nav-link');
+const navLinks = document.querySelectorAll('.navbar-glass .nav-link');
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -73,28 +49,16 @@ const sectionObserver = new IntersectionObserver(
 );
 document.querySelectorAll('main section[id]').forEach((sec) => sectionObserver.observe(sec));
 
-// 4. Mobile Drawer
-const hamburgerBtn = document.getElementById('hamburgerBtn');
-const mobileDrawer = document.getElementById('mobileDrawer');
-const drawerBackdrop = document.getElementById('drawerBackdrop');
-const drawerClose = document.getElementById('drawerClose');
-
-function closeDrawer() {
-  mobileDrawer.classList.remove('open');
-  drawerBackdrop.classList.remove('open');
-  mobileDrawer.setAttribute('aria-hidden', 'true');
-}
-
-hamburgerBtn.addEventListener('click', () => {
-  mobileDrawer.classList.add('open');
-  drawerBackdrop.classList.add('open');
-  mobileDrawer.setAttribute('aria-hidden', 'false');
+// Close Bootstrap Offcanvas when clicking a mobile nav link
+const mobileNavEl = document.getElementById('mobileNav');
+document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+  link.addEventListener('click', () => {
+    const instance = bootstrap.Offcanvas.getInstance(mobileNavEl);
+    if (instance) instance.hide();
+  });
 });
-drawerClose.addEventListener('click', closeDrawer);
-drawerBackdrop.addEventListener('click', closeDrawer);
-document.querySelectorAll('.drawer-link').forEach((link) => link.addEventListener('click', closeDrawer));
 
-// 5. Rotating Hero Role
+// 3. Rotating Hero Role
 const roles = ['Full Stack Developer', 'Java & Spring Boot Engineer', 'AI & LLM Systems Builder'];
 let roleIdx = 0;
 const rotatingRole = document.getElementById('rotatingRole');
@@ -104,10 +68,10 @@ setInterval(() => {
   setTimeout(() => {
     rotatingRole.textContent = roles[roleIdx];
     rotatingRole.style.opacity = '1';
-  }, 200);
+  }, 180);
 }, 3200);
 
-// 6. About Me Interactive Story Tabs & Know More Drawer
+// 4. About Me Interactive Story Tabs
 const storyContent = {
   journey: {
     title: 'From Core Computer Science to Full-Stack & AI Systems',
@@ -129,7 +93,7 @@ const storyContent = {
 const storyPanel = document.getElementById('storyPanel');
 function renderStory(key = 'journey') {
   const s = storyContent[key];
-  storyPanel.innerHTML = `<h3>${s.title}</h3><p>${s.p1}</p><p>${s.p2}</p>`;
+  storyPanel.innerHTML = `<h4 class="fw-bold mb-2">${s.title}</h4><p class="text-muted-custom mb-2">${s.p1}</p><p class="text-muted-custom mb-0">${s.p2}</p>`;
 }
 renderStory('journey');
 
@@ -141,34 +105,27 @@ document.querySelectorAll('.story-tab').forEach((tab) => {
   });
 });
 
-const knowMoreBtn = document.getElementById('knowMoreBtn');
-const knowMoreDrawer = document.getElementById('knowMoreDrawer');
-knowMoreBtn.addEventListener('click', () => {
-  const open = knowMoreDrawer.classList.toggle('open');
-  knowMoreDrawer.setAttribute('aria-hidden', String(!open));
-});
-
-// 7. Interactive Skill Showcase (NO invented percentages)
+// 5. Interactive Skill Showcase (5 categories, no fake percentages)
 const skillsData = [
-  { name: 'Java & Advanced Java', cat: 'languages', tone: 'tone-lavender', label: 'Programming', detail: 'Core OOP, collections (ArrayList), exception handling, and backend logic for Flight Finder & enterprise labs.' },
-  { name: 'Python', cat: 'languages', tone: 'tone-lavender', label: 'Programming', detail: 'NPTEL-certified programming used for data processing and AI/LLM research workflows.' },
-  { name: 'JavaScript (ES6+) & TypeScript', cat: 'languages', tone: 'tone-lavender', label: 'Programming', detail: 'Interactive DOM logic, async API integration, and strongly-typed frontend components.' },
-  { name: 'SQL', cat: 'languages', tone: 'tone-lavender', label: 'Programming', detail: 'Relational schema design, joins, indexing, and structured data retrieval.' },
+  { name: 'Java & Advanced Java', cat: 'languages', label: 'Programming', detail: 'Core OOP, collections (ArrayList), exception handling, and backend logic for Flight Finder & enterprise labs.' },
+  { name: 'Python', cat: 'languages', label: 'Programming', detail: 'NPTEL-certified programming used for data processing and AI/LLM research workflows.' },
+  { name: 'JavaScript (ES6+) & TypeScript', cat: 'languages', label: 'Programming', detail: 'Interactive DOM logic, async API integration, and strongly-typed frontend components.' },
+  { name: 'SQL', cat: 'languages', label: 'Programming', detail: 'Relational schema design, joins, indexing, and structured data retrieval.' },
 
-  { name: 'React.js', cat: 'frontend', tone: 'tone-sky', label: 'Frontend', detail: 'Component-driven UIs, state management, and responsive single-page experiences.' },
-  { name: 'HTML5 & CSS3', cat: 'frontend', tone: 'tone-sky', label: 'Frontend', detail: 'Semantic markup, modern Flexbox/Grid layouts, glassmorphism, and responsive web interfaces.' },
-  { name: 'Responsive Web Design', cat: 'frontend', tone: 'tone-sky', label: 'Frontend', detail: 'Mobile-first layouts tested across desktop, tablet, and smartphone viewports.' },
+  { name: 'React.js', cat: 'frontend', label: 'Frontend', detail: 'Component-driven UIs, state management, and responsive single-page experiences.' },
+  { name: 'HTML5 & CSS3', cat: 'frontend', label: 'Frontend', detail: 'Semantic markup, Bootstrap 5 responsive grids, modern CSS, and clean UI design.' },
+  { name: 'Responsive Web Design', cat: 'frontend', label: 'Frontend', detail: 'Mobile-first layouts tested across desktop, tablet, and smartphone viewports.' },
 
-  { name: 'Spring Boot', cat: 'backend', tone: 'tone-sage', label: 'Backend', detail: 'Building layered RESTful services, controllers, and database-backed Java applications.' },
-  { name: 'Node.js', cat: 'backend', tone: 'tone-sage', label: 'Backend', detail: 'Server-side JavaScript runtime for REST APIs and full-stack web services.' },
-  { name: 'RESTful APIs & JSON', cat: 'backend', tone: 'tone-sage', label: 'Backend', detail: 'Designing clean HTTP endpoints, request/response contracts, and frontend-backend integration.' },
+  { name: 'Spring Boot', cat: 'backend', label: 'Backend', detail: 'Building layered RESTful services, controllers, and database-backed Java applications.' },
+  { name: 'Node.js', cat: 'backend', label: 'Backend', detail: 'Server-side JavaScript runtime for REST APIs and full-stack web services.' },
+  { name: 'RESTful APIs & JSON', cat: 'backend', label: 'Backend', detail: 'Designing clean HTTP endpoints, request/response contracts, and frontend-backend integration.' },
 
-  { name: 'MySQL & DBMS', cat: 'database', tone: 'tone-peach', label: 'Database', detail: 'Relational database modeling, CRUD queries, and backend persistence.' },
-  { name: 'MongoDB (NoSQL)', cat: 'database', tone: 'tone-peach', label: 'Database', detail: 'Document-oriented storage for flexible JSON-like application schemas.' },
+  { name: 'MySQL & DBMS', cat: 'database', label: 'Database', detail: 'Relational database modeling, CRUD queries, and backend persistence.' },
+  { name: 'MongoDB (NoSQL)', cat: 'database', label: 'Database', detail: 'Document-oriented storage for flexible JSON-like application schemas.' },
 
-  { name: 'Git & GitHub', cat: 'tools', tone: 'tone-blush', label: 'Tools & Cloud', detail: 'Branching, pull requests, collaborative version control, and repository management.' },
-  { name: 'AWS Cloud Platform', cat: 'tools', tone: 'tone-blush', label: 'Tools & Cloud', detail: 'Cloud fundamentals for deploying and scaling modern web applications.' },
-  { name: 'Debugging & Troubleshooting', cat: 'tools', tone: 'tone-blush', label: 'Tools & Cloud', detail: 'Systematic root-cause analysis across frontend UI, Java logic, and API layers.' }
+  { name: 'Git & GitHub', cat: 'tools', label: 'Tools & Cloud', detail: 'Branching, pull requests, collaborative version control, and repository management.' },
+  { name: 'AWS Cloud Platform', cat: 'tools', label: 'Tools & Cloud', detail: 'Cloud fundamentals for deploying and scaling modern web applications.' },
+  { name: 'Debugging & Troubleshooting', cat: 'tools', label: 'Tools & Cloud', detail: 'Systematic root-cause analysis across frontend UI, Java logic, and API layers.' }
 ];
 
 const skillsGrid = document.getElementById('skillsGrid');
@@ -179,18 +136,20 @@ function renderSkills(cat = 'all') {
   skillsGrid.innerHTML = list
     .map(
       (s) => `
-      <button type="button" class="skill-item-card glass-card" data-skill="${s.name}">
-        <span class="skill-cat-tag ${s.tone}">${s.label}</span>
-        <h4>${s.name}</h4>
-        <span class="skill-hint">Click for details →</span>
-      </button>
+      <div class="col-sm-6 col-lg-3">
+        <button type="button" class="skill-card-btn h-100" data-skill="${s.name}">
+          <span class="soft-badge mb-2">${s.label}</span>
+          <h6 class="fw-bold mb-1">${s.name}</h6>
+          <span class="small text-muted-custom">Click for details →</span>
+        </button>
+      </div>
     `
     )
     .join('');
 
-  document.querySelectorAll('.skill-item-card').forEach((card) => {
+  document.querySelectorAll('.skill-card-btn').forEach((card) => {
     card.addEventListener('click', () => {
-      document.querySelectorAll('.skill-item-card').forEach((c) => c.classList.remove('selected'));
+      document.querySelectorAll('.skill-card-btn').forEach((c) => c.classList.remove('selected'));
       card.classList.add('selected');
       const found = skillsData.find((s) => s.name === card.dataset.skill);
       if (found) {
@@ -209,13 +168,12 @@ document.querySelectorAll('[data-skill-cat]').forEach((btn) => {
   });
 });
 
-// 8. Projects Showcase & Case Study Modal
+// 6. Projects Data, Bootstrap Carousel & Filterable Cards
 const projectsData = [
   {
     id: 'llm-kgmqa',
     cats: ['ai'],
     tag: 'AI & Knowledge Graphs',
-    tone: 'linear-gradient(135deg, #ede7ff, #e6f2fc)',
     metric: '98% Accuracy · 95% F1',
     title: 'LLM-KGMQA',
     subtitle: 'Multilingual Medical Intelligence System',
@@ -235,7 +193,6 @@ const projectsData = [
     id: 'flight-finder',
     cats: ['java', 'frontend'],
     tag: 'Full Stack Java',
-    tone: 'linear-gradient(135deg, #fef0e6, #fce8ef)',
     metric: 'Team Lead (4 Members)',
     title: 'Flight Finder System',
     subtitle: 'Full-Stack Flight Search & Filtering Application',
@@ -255,7 +212,6 @@ const projectsData = [
     id: 'codegnan-suite',
     cats: ['java', 'frontend'],
     tag: 'Java Full Stack',
-    tone: 'linear-gradient(135deg, #e6f4ec, #ede7ff)',
     metric: 'End-to-End Training',
     title: 'Java Full Stack Web Labs',
     subtitle: 'Codegnan IT Solutions Capstone & Practice Apps',
@@ -273,64 +229,95 @@ const projectsData = [
   }
 ];
 
+const carouselInner = document.getElementById('carouselInner');
+carouselInner.innerHTML = projectsData
+  .map(
+    (p, idx) => `
+    <div class="carousel-item ${idx === 0 ? 'active' : ''}">
+      <div class="carousel-slide-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+          <span class="soft-badge">${p.tag}</span>
+          <span class="font-monospace small fw-semibold" style="color: var(--accent-deep);">${p.metric}</span>
+        </div>
+        <h3 class="fw-bold mb-1">${p.title} — ${p.subtitle}</h3>
+        <p class="text-muted-custom mb-3" style="max-width: 720px;">${p.description}</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          ${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('')}
+        </div>
+        <div>
+          <button class="btn btn-accent btn-sm open-project-modal" data-id="${p.id}" type="button">
+            View Project Details →
+          </button>
+        </div>
+      </div>
+    </div>
+  `
+  )
+  .join('');
+
 const worksGrid = document.getElementById('worksGrid');
-const projectModal = document.getElementById('projectModal');
+const projectModal = new bootstrap.Modal(document.getElementById('projectModal'));
 const projectModalBody = document.getElementById('projectModalBody');
+
+function openProjectDetails(id) {
+  const p = projectsData.find((item) => item.id === id);
+  if (!p) return;
+  projectModalBody.innerHTML = `
+    <span class="soft-badge mb-2">${p.tag}</span>
+    <h3 class="fw-bold mb-1">${p.title}</h3>
+    <p class="text-muted-custom fw-semibold mb-3">${p.subtitle} · ${p.metric}</p>
+    <p class="text-muted-custom">${p.description}</p>
+    <h6 class="fw-bold mt-3">My Contribution</h6>
+    <p class="text-muted-custom">${p.contribution}</p>
+    <h6 class="fw-bold mt-3">Key Features</h6>
+    <ul class="text-muted-custom">
+      ${p.features.map((f) => `<li class="mb-1">${f}</li>`).join('')}
+    </ul>
+    <div class="d-flex flex-wrap gap-2 my-3">
+      ${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('')}
+    </div>
+    <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-accent btn-sm">View GitHub Profile ↗</a>
+  `;
+  projectModal.show();
+}
 
 function renderProjects(filter = 'all') {
   const list = filter === 'all' ? projectsData : projectsData.filter((p) => p.cats.includes(filter));
   worksGrid.innerHTML = list
     .map(
       (p) => `
-      <article class="project-card glass-card" data-id="${p.id}">
-        <div class="project-visual" style="background: ${p.tone};">
-          <span class="badge-pill">${p.tag}</span>
-          <strong style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--ink-primary);">${p.metric}</strong>
-        </div>
-        <div class="project-body">
-          <h3>${p.title}</h3>
-          <p>${p.subtitle}</p>
-          <div class="tech-tags">
-            ${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('')}
+      <div class="col-md-6 col-lg-4">
+        <article class="glass-panel project-card" data-id="${p.id}">
+          <div class="project-banner">
+            <span class="soft-badge align-self-start">${p.tag}</span>
+            <strong class="font-monospace small" style="color: var(--accent-deep);">${p.metric}</strong>
           </div>
-          <div class="project-actions">
-            <span style="font-size: 0.84rem; font-weight: 700; color: var(--lavender-deep);">View Project Details →</span>
-            <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" onclick="event.stopPropagation()">GitHub ↗</a>
+          <div class="p-4 d-flex flex-column flex-grow-1">
+            <h4 class="h5 fw-bold mb-1">${p.title}</h4>
+            <p class="small text-muted-custom mb-3">${p.subtitle}</p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              ${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('')}
+            </div>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <span class="small fw-bold" style="color: var(--accent-deep);">View Details →</span>
+              <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-soft-outline btn-sm" onclick="event.stopPropagation()">GitHub ↗</a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+      </div>
     `
     )
     .join('');
 
   document.querySelectorAll('.project-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      const p = projectsData.find((item) => item.id === card.dataset.id);
-      if (!p) return;
-      projectModalBody.innerHTML = `
-        <span class="badge-pill">${p.tag}</span>
-        <h2 style="margin: 0.75rem 0 0.25rem;">${p.title}</h2>
-        <p style="color: var(--ink-muted); margin: 0 0 1rem; font-weight: 600;">${p.subtitle} · ${p.metric}</p>
-        <p style="color: var(--ink-secondary);">${p.description}</p>
-        <h4 style="margin: 1rem 0 0.4rem;">My Contribution</h4>
-        <p style="color: var(--ink-secondary); margin-top: 0;">${p.contribution}</p>
-        <h4 style="margin: 1rem 0 0.4rem;">Key Features</h4>
-        <ul style="padding-left: 1.2rem; color: var(--ink-secondary); margin-top: 0;">
-          ${p.features.map((f) => `<li style="margin-bottom: 0.35rem;">${f}</li>`).join('')}
-        </ul>
-        <div class="tech-tags" style="margin-top: 1rem;">
-          ${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('')}
-        </div>
-        <div style="margin-top: 1.25rem;">
-          <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">View GitHub Profile ↗</a>
-        </div>
-      `;
-      projectModal.classList.add('open');
-      projectModal.setAttribute('aria-hidden', 'false');
-    });
+    card.addEventListener('click', () => openProjectDetails(card.dataset.id));
   });
 }
 renderProjects();
+
+document.querySelectorAll('.open-project-modal').forEach((btn) => {
+  btn.addEventListener('click', () => openProjectDetails(btn.dataset.id));
+});
 
 document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -340,30 +327,45 @@ document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
   });
 });
 
-document.getElementById('closeProjectModal').addEventListener('click', () => {
-  projectModal.classList.remove('open');
-  projectModal.setAttribute('aria-hidden', 'true');
-});
-projectModal.addEventListener('click', (e) => {
-  if (e.target === projectModal) projectModal.classList.remove('open');
-});
+// 7. Bootstrap Accordion FAQ
+const faqs = [
+  {
+    q: 'What roles is Mahalakshmi looking for?',
+    a: 'Full Stack Developer, Java Full Stack Developer, or Software Engineer roles (on-site in Hyderabad, hybrid, or remote).'
+  },
+  {
+    q: 'What is her core technology stack?',
+    a: 'Java, Advanced Java, Spring Boot, Node.js, HTML5, CSS3, JavaScript, TypeScript, React.js, MySQL, MongoDB, Git/GitHub, and AWS.'
+  },
+  {
+    q: 'What makes LLM-KGMQA stand out?',
+    a: 'It pairs Large Language Models with Knowledge Graphs (ICD-10, ICD-11, SNOMED CT) via a 4-step pipeline so medical answers come from verified clinical data.'
+  },
+  {
+    q: 'Does she have team leadership experience?',
+    a: 'Yes—she served as Team Lead for a 4-member team on the Flight Finder System, coordinating frontend, Java backend logic, and debugging.'
+  }
+];
 
-// 9. Resume Modal
-const resumeModal = document.getElementById('resumeModal');
-document.getElementById('openResumeBtn').addEventListener('click', () => {
-  resumeModal.classList.add('open');
-  resumeModal.setAttribute('aria-hidden', 'false');
-});
-document.getElementById('closeResumeModal').addEventListener('click', () => {
-  resumeModal.classList.remove('open');
-  resumeModal.setAttribute('aria-hidden', 'true');
-});
-resumeModal.addEventListener('click', (e) => {
-  if (e.target === resumeModal) resumeModal.classList.remove('open');
-});
+document.getElementById('faqAccordion').innerHTML = faqs
+  .map(
+    (f, i) => `
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button ${i === 0 ? '' : 'collapsed'}" type="button" data-bs-toggle="collapse" data-bs-target="#faqCol${i}">
+          ${f.q}
+        </button>
+      </h2>
+      <div id="faqCol${i}" class="accordion-collapse collapse ${i === 0 ? 'show' : ''}" data-bs-parent="#faqAccordion">
+        <div class="accordion-body">${f.a}</div>
+      </div>
+    </div>
+  `
+  )
+  .join('');
 
-// 10. Full-Screen Interactive HIRE ME Experience
-const hireModal = document.getElementById('hireModal');
+// 8. Interactive 3-Step Hire Me Modal (Bootstrap Modal)
+const hireModal = new bootstrap.Modal(document.getElementById('hireModal'));
 const hireStepChoose = document.getElementById('hireStepChoose');
 const hireStepForm = document.getElementById('hireStepForm');
 const hireModeTag = document.getElementById('hireModeTag');
@@ -389,26 +391,15 @@ const hireModes = {
   }
 };
 
-function openHireModal() {
-  hireStepChoose.classList.remove('hidden');
-  hireStepForm.classList.add('hidden');
-  hireFormStatus.textContent = '';
-  hireModal.classList.add('open');
-  hireModal.setAttribute('aria-hidden', 'false');
-}
-
-function closeHireModal() {
-  hireModal.classList.remove('open');
-  hireModal.setAttribute('aria-hidden', 'true');
-}
-
-document.querySelectorAll('.open-hire-modal').forEach((btn) => btn.addEventListener('click', () => {
-  closeDrawer();
-  openHireModal();
-}));
-document.getElementById('closeHireModal').addEventListener('click', closeHireModal);
-hireModal.addEventListener('click', (e) => {
-  if (e.target === hireModal) closeHireModal();
+document.querySelectorAll('.open-hire-modal').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const offcanvas = bootstrap.Offcanvas.getInstance(mobileNavEl);
+    if (offcanvas) offcanvas.hide();
+    hireStepChoose.classList.remove('d-none');
+    hireStepForm.classList.add('d-none');
+    hireFormStatus.textContent = '';
+    hireModal.show();
+  });
 });
 
 document.querySelectorAll('[data-hire-mode]').forEach((card) => {
@@ -417,14 +408,14 @@ document.querySelectorAll('[data-hire-mode]').forEach((card) => {
     hireModeTag.textContent = m.tag;
     hireGreeting.textContent = m.greeting;
     hireIntro.textContent = m.intro;
-    hireStepChoose.classList.add('hidden');
-    hireStepForm.classList.remove('hidden');
+    hireStepChoose.classList.add('d-none');
+    hireStepForm.classList.remove('d-none');
   });
 });
 
 document.getElementById('hireBackBtn').addEventListener('click', () => {
-  hireStepForm.classList.add('hidden');
-  hireStepChoose.classList.remove('hidden');
+  hireStepForm.classList.add('d-none');
+  hireStepChoose.classList.remove('d-none');
 });
 
 document.getElementById('hireContactForm').addEventListener('submit', (e) => {
@@ -434,7 +425,7 @@ document.getElementById('hireContactForm').addEventListener('submit', (e) => {
   const msg = document.getElementById('hMessage').value.trim();
 
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) {
-    hireFormStatus.style.color = '#c53030';
+    hireFormStatus.style.color = '#dc2626';
     hireFormStatus.textContent = 'Please enter your name, a valid email, and a short message.';
     return;
   }
@@ -442,8 +433,8 @@ document.getElementById('hireContactForm').addEventListener('submit', (e) => {
   const subject = encodeURIComponent(`[Portfolio] ${hireModeTag.textContent} — ${name}`);
   const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
   window.location.href = `mailto:chadalawadamahalakshmi78@gmail.com?subject=${subject}&body=${body}`;
-  hireFormStatus.style.color = 'var(--sage-ink)';
-  hireFormStatus.textContent = 'Opening your email app to send directly to chadalawadamahalakshmi78@gmail.com (or click Copy Email).';
+  hireFormStatus.style.color = '#16a34a';
+  hireFormStatus.textContent = 'Opening your email app to send directly to chadalawadamahalakshmi78@gmail.com.';
 });
 
 // Copy Email Helper
@@ -458,7 +449,7 @@ document.querySelectorAll('.copy-email-btn').forEach((btn) => {
   });
 });
 
-// 11. Contact Form (Honest mailto compose + validation)
+// 9. Contact Form
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 contactForm.addEventListener('submit', (e) => {
@@ -469,7 +460,7 @@ contactForm.addEventListener('submit', (e) => {
   const message = document.getElementById('cMessage').value.trim();
 
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !subject || !message) {
-    formStatus.style.color = '#c53030';
+    formStatus.style.color = '#dc2626';
     formStatus.textContent = 'Please complete all required fields with a valid email address.';
     return;
   }
@@ -477,44 +468,11 @@ contactForm.addEventListener('submit', (e) => {
   const mailSubject = encodeURIComponent(`[Portfolio] ${subject}`);
   const mailBody = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
   window.location.href = `mailto:chadalawadamahalakshmi78@gmail.com?subject=${mailSubject}&body=${mailBody}`;
-  formStatus.style.color = 'var(--sage-ink)';
+  formStatus.style.color = '#16a34a';
   formStatus.textContent = 'Opening your email client to send this message to chadalawadamahalakshmi78@gmail.com.';
 });
 
-// 12. FAQ Section
-const faqs = [
-  {
-    q: 'What roles is Mahalakshmi looking for?',
-    a: 'Full Stack Developer, Java Full Stack Developer, or Software Engineer roles (on-site in Hyderabad, hybrid, or remote).'
-  },
-  {
-    q: 'What is her core technology stack?',
-    a: 'Java, Advanced Java, Spring Boot, Node.js, HTML5, CSS3, JavaScript, TypeScript, React.js, MySQL, MongoDB, Git/GitHub, and AWS.'
-  },
-  {
-    q: 'What makes LLM-KGMQA stand out?',
-    a: 'It pairs Large Language Models with Knowledge Graphs (ICD-10, ICD-11, SNOMED CT) via a 4-step pipeline so medical answers come from verified clinical data.'
-  },
-  {
-    q: 'Does she have team leadership experience?',
-    a: 'Yes—she served as Team Lead for a 4-member team on the Flight Finder System, coordinating frontend, Java backend logic, and debugging.'
-  }
-];
-
-const faqQuestions = document.getElementById('faqQuestions');
-const faqAnswerPanel = document.getElementById('faqAnswerPanel');
-function renderFaq(idx = 0) {
-  faqQuestions.innerHTML = faqs
-    .map((f, i) => `<button class="faq-q-btn ${i === idx ? 'active' : ''}" data-idx="${i}">${f.q}</button>`)
-    .join('');
-  faqAnswerPanel.innerHTML = `<h4>${faqs[idx].q}</h4><p>${faqs[idx].a}</p>`;
-  document.querySelectorAll('.faq-q-btn').forEach((btn) => {
-    btn.addEventListener('click', () => renderFaq(Number(btn.dataset.idx)));
-  });
-}
-renderFaq(0);
-
-// 13. Floating Assistant Widget
+// 10. Floating Assistant
 const chatbotFab = document.getElementById('chatbotFab');
 const chatbotWindow = document.getElementById('chatbotWindow');
 const chatbotClose = document.getElementById('chatbotClose');
@@ -547,7 +505,7 @@ function replyToUser(text) {
     botDiv.textContent = reply;
     chatbotMessages.appendChild(botDiv);
     chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-  }, 220);
+  }, 200);
 }
 
 document.querySelectorAll('.preset-chip').forEach((chip) => {
@@ -562,7 +520,7 @@ chatbotForm.addEventListener('submit', (e) => {
   replyToUser(val);
 });
 
-// 14. Scroll Reveal Observer
+// 11. Scroll Reveal Observer
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -574,13 +532,3 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.08 }
 );
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-// Close modals on Escape key
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeHireModal();
-    projectModal.classList.remove('open');
-    resumeModal.classList.remove('open');
-    closeDrawer();
-  }
-});
