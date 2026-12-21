@@ -456,6 +456,36 @@ async function copyEmail() {
 }
 document.querySelectorAll('.copy-email-btn').forEach((btn) => btn.addEventListener('click', copyEmail));
 
+document.querySelectorAll('.copy-phone-btn').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('+91-9390979849');
+      showToast('Copied +91-9390979849');
+    } catch {
+      showToast('Phone: +91-9390979849');
+    }
+  });
+});
+
+// Interactive 3D Tilt & Spotlight Glow on Desktop Cards
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      const rx = ((y / rect.height) - 0.5) * -4;
+      const ry = ((x / rect.width) - 0.5) * 4;
+      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
 // 10. Floating Assistant
 const chatbotFab = document.getElementById('chatbotFab');
 const chatbotWindow = document.getElementById('chatbotWindow');
