@@ -1,197 +1,527 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahalakshmi Chadalawada | Portfolio</title>
+  <title>Mahalakshmi Chadalawada | Java Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Mahalakshmi Chadalawada — Aspiring Java Full Stack Developer, Spring Boot, React, SQL, and AI/LLM-driven applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="header">
-    <nav class="nav container">
-      <a href="#home" class="logo">Mahalakshmi<span>.</span></a>
+  <!-- Scroll Progress & Custom Cursor -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
+  <!-- Ambient Background Glows -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-      <div class="nav-actions">
-        <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
-          🌙
-        </button>
-        <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-          ☰
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#home" class="brand">Mahalakshmi<span class="brand-dot">.</span></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark/Light Mode" title="Toggle Theme">
+          <span class="theme-icon" id="themeIcon">☀️</span>
         </button>
       </div>
-    </nav>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#resume" class="nav-link">Resume</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#works" class="nav-link">Works</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="btn btn-outline-accent btn-sm">Hire Me</a>
+      </nav>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
+  <!-- Mobile Slide-out Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="brand">Mahalakshmi<span class="brand-dot">.</span></span>
+      <button class="drawer-close" id="drawerClose" aria-label="Close Menu">&times;</button>
+    </div>
+    <div class="drawer-links">
+      <a href="#home" class="drawer-link">Home</a>
+      <a href="#about" class="drawer-link">About</a>
+      <a href="#resume" class="drawer-link">Resume</a>
+      <a href="#skills" class="drawer-link">Skills</a>
+      <a href="#works" class="drawer-link">Works</a>
+      <a href="#faq" class="drawer-link">FAQ</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+      <a href="#contact" class="btn btn-accent" style="margin-top: 1rem; text-align: center;">Hire Me</a>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
   <main>
-    <!-- Hero Section -->
+    <!-- HERO SECTION -->
     <section id="home" class="hero section">
-      <div class="container hero-content">
-        <p class="hero-greeting">Hello, I'm</p>
-        <h1 class="hero-title">Mahalakshmi Chadalawada</h1>
-        <p class="hero-subtitle">Full Stack Developer &amp; AI Enthusiast</p>
-        <p class="hero-description">
-          Motivated Information Technology graduate with a strong foundation in HTML, CSS, JavaScript,
-          React.js, Node.js, Java, and SQL. Passionate about building reliable full stack web
-          applications and AI-driven solutions.
-        </p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="#contact" class="btn btn-outline">Contact Me</a>
-        </div>
-      </div>
-    </section>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1 class="hero-name">Mahalakshmi<br /><span class="gradient-text">Chadalawada</span></h1>
+          <h2 class="hero-role">
+            A Dedicated <span class="rotating-role" id="rotatingRole">Java Full Stack Developer</span>
+          </h2>
+          <p class="hero-bio" id="rotatingBio">
+            Information Technology graduate (2022–2026) with a strong foundation in Java, Spring Boot, React.js, SQL, and RESTful APIs—building reliable, scalable web applications and AI-driven systems.
+          </p>
 
-    <!-- About Section -->
-    <section id="about" class="about section">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>
-              I am a B.Tech Information Technology student (2022–2026) at Vignan's Lara Institute of
-              Technology and Science with a CGPA of 8.3. I am seeking a Full Stack Developer role
-              where I can apply my programming skills, learn from experienced teams, and build
-              reliable web applications.
-            </p>
-            <p>
-              <strong>Certifications:</strong> Java Full Stack Development (Codegnan IT Solutions) &bull;
-              Java and Python Programming (NPTEL).
-            </p>
-            <p>
-              <strong>Leadership &amp; Achievements:</strong> Team Lead of a 4-member team for the
-              Flight Finder project, and presented the LLM-KGMQA project in technical paper
-              presentations.
-            </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-outline-accent">Hire Me</a>
+            <button class="btn btn-accent" id="openResumeBtn">
+              <span>View Resume</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </button>
           </div>
-          <div class="about-stats">
-            <div class="stat-card">
-              <h3>8.3</h3>
-              <p>B.Tech CGPA</p>
-            </div>
-            <div class="stat-card">
-              <h3>2+</h3>
-              <p>Major Projects</p>
-            </div>
-            <div class="stat-card">
-              <h3>4-Member</h3>
-              <p>Team Lead</p>
-            </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/mahalakshmi784" target="_blank" rel="noopener" class="social-pill" aria-label="GitHub" title="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="mailto:chadalawadamahalakshmi78@gmail.com" class="social-pill" aria-label="Email" title="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+            <a href="tel:+919390979849" class="social-pill" aria-label="Phone" title="Call +91-9390979849">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-      <div class="container">
-        <h2 class="section-title">Technical Skills</h2>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Frontend</h3>
-            <p>HTML, CSS, JavaScript, TypeScript, React.js, Responsive Web Interfaces</p>
-          </div>
-          <div class="skill-card">
-            <h3>Backend &amp; Programming</h3>
-            <p>Node.js, Java, Object-Oriented Programming (OOP), RESTful APIs</p>
-          </div>
-          <div class="skill-card">
-            <h3>Databases</h3>
-            <p>MySQL, SQL, DBMS, MongoDB (NoSQL)</p>
-          </div>
-          <div class="skill-card">
-            <h3>Version Control &amp; Cloud</h3>
-            <p>Git, GitHub, AWS (Cloud Platform), JSON, API Integration</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects section">
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
-
-        <div class="filter-buttons" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="ai">AI &amp; LLMs</button>
-          <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card" data-category="ai">
-            <div class="project-body">
-              <span class="project-tag">AI &amp; LLMs &bull; Knowledge Graphs</span>
-              <h3>LLM-KGMQA: Multilingual Medical Intelligence System</h3>
-              <p>
-                Built a medical Q&amp;A system combining LLMs with Knowledge Graphs (ICD-10, ICD-11,
-                SNOMED CT) using a 4-step pipeline so answers are grounded in real medical data.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/mahalakshmi784" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Profile →</a>
+        <div class="hero-visual reveal">
+          <div class="hero-card glass-card">
+            <div class="hero-avatar-ring">
+              <div class="hero-avatar-inner">
+                <span class="avatar-initials">MC</span>
+                <span class="avatar-status"><span class="status-dot"></span> Open to Work</span>
               </div>
             </div>
-          </article>
 
-          <article class="project-card" data-category="fullstack">
-            <div class="project-body">
-              <span class="project-tag">Full Stack Web Application</span>
-              <h3>Flight Finder System</h3>
-              <p>
-                Led a 4-member team to build a flight search app with HTML, CSS, JavaScript, Java,
-                JSON, and ArrayList, connecting frontend search inputs with backend flight logic.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/mahalakshmi784" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Profile →</a>
+            <div class="hero-metrics">
+              <div class="metric-box">
+                <span class="metric-val">98%</span>
+                <span class="metric-lbl">LLM-KGMQA Acc.</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">8.3</span>
+                <span class="metric-lbl">B.Tech CGPA</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">Full Stack</span>
+                <span class="metric-lbl">Java &amp; React</span>
               </div>
             </div>
-          </article>
+
+            <!-- Floating Tech Badges -->
+            <div class="float-badge badge-1">Java</div>
+            <div class="float-badge badge-2">Spring Boot</div>
+            <div class="float-badge badge-3">React.js</div>
+            <div class="float-badge badge-4">MySQL</div>
+            <div class="float-badge badge-5">AWS</div>
+            <div class="float-badge badge-6">LLMs</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section">
       <div class="container">
-        <h2 class="section-title">Contact Me</h2>
-        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">
-          Hyderabad &bull;
-          <a href="tel:+919390979849" class="text-link">+91-9390979849</a> &bull;
-          <a href="mailto:chadalawadamahalakshmi78@gmail.com" class="text-link">chadalawadamahalakshmi78@gmail.com</a> &bull;
-          <a href="https://github.com/mahalakshmi784" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
-        </p>
-        <form id="contact-form" class="contact-form" novalidate>
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
+        <div class="section-header reveal">
+          <span class="section-watermark">ABOUT ME</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">Passionate about crafting clean backend architectures, intuitive frontends, and intelligent AI-driven systems.</p>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-summary glass-card">
+            <h3>Aspiring Java Full Stack Developer</h3>
+            <p>
+              I'm an Information Technology graduate from Vignan’s Lara Institute of Technology and Science (CGPA: 8.3) based in Hyderabad. I completed hands-on Java Full Stack Development training at Codegnan IT Solutions, building end-to-end web applications from responsive UIs to Java/Spring Boot backends and MySQL/MongoDB databases.
+            </p>
+            <p>
+              Beyond core full-stack engineering, I love exploring AI-driven applications—having engineered <strong>LLM-KGMQA</strong>, a multilingual medical question-answering system integrating Large Language Models with Knowledge Graphs.
+            </p>
+            <button class="btn btn-accent" id="aboutResumeBtn">View Full Resume</button>
           </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+          <div class="about-info glass-card">
+            <div class="info-row">
+              <span class="info-key">Name</span>
+              <span class="info-val">Mahalakshmi Chadalawada</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Location</span>
+              <span class="info-val">Hyderabad, India</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Email</span>
+              <span class="info-val"><a href="mailto:chadalawadamahalakshmi78@gmail.com">chadalawadamahalakshmi78@gmail.com</a></span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Phone</span>
+              <span class="info-val"><a href="tel:+919390979849">+91-9390979849</a></span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Degree</span>
+              <span class="info-val">B.Tech in Information Technology (2022–2026)</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">GitHub</span>
+              <span class="info-val"><a href="https://github.com/mahalakshmi784" target="_blank" rel="noopener">github.com/mahalakshmi784</a></span>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+        </div>
+
+        <!-- 3-Column Core Value Cards -->
+        <div class="values-grid reveal">
+          <div class="value-card glass-card">
+            <div class="neon-icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h4>Scalable Solutions</h4>
+            <p>End-to-end full-stack applications built with Java, Spring Boot, RESTful APIs, and structured SQL/NoSQL databases.</p>
           </div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
-          <p id="form-status" class="form-status" aria-live="polite"></p>
-        </form>
+          <div class="value-card glass-card">
+            <div class="neon-icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h4>Clean &amp; Efficient Code</h4>
+            <p>Strong OOP principles, modular architecture, Git version control, and thorough debugging for reliable software.</p>
+          </div>
+          <div class="value-card glass-card">
+            <div class="neon-icon-ring">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+            </div>
+            <h4>AI &amp; Knowledge Graphs</h4>
+            <p>Integrating LLMs with clinical Knowledge Graphs (ICD-10, ICD-11, SNOMED CT) for high-accuracy retrieval.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME / JOURNEY SECTION -->
+    <section id="resume" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-watermark">RESUME</span>
+          <h2 class="section-title">Resume &amp; Journey</h2>
+          <p class="section-subtitle">My academic foundation, hands-on training, certifications, and leadership experience.</p>
+        </div>
+
+        <div class="timeline-grid reveal">
+          <!-- Education & Certifications -->
+          <div class="timeline-col">
+            <h3 class="timeline-heading">Education &amp; Certifications</h3>
+            <div class="timeline">
+              <div class="timeline-item glass-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-year">2022 – 2026</span>
+                  <span class="timeline-loc">CGPA: 8.3</span>
+                </div>
+                <h4>B.Tech, Information Technology</h4>
+                <p class="timeline-org">Vignan’s Lara Institute of Technology and Science</p>
+                <p class="timeline-desc">Core computer science, OOP, DBMS, web technologies, and technical paper presentations.</p>
+              </div>
+
+              <div class="timeline-item glass-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-year">Certified</span>
+                  <span class="timeline-loc">Codegnan</span>
+                </div>
+                <h4>Java Full Stack Development</h4>
+                <p class="timeline-org">Codegnan IT Solutions</p>
+                <p class="timeline-desc">Comprehensive certification covering Java, Advanced Java, Spring Boot, HTML, CSS, JavaScript, and MySQL.</p>
+              </div>
+
+              <div class="timeline-item glass-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-year">Certified</span>
+                  <span class="timeline-loc">NPTEL</span>
+                </div>
+                <h4>Java and Python Programming</h4>
+                <p class="timeline-org">NPTEL</p>
+                <p class="timeline-desc">Certified proficiency in Java and Python programming fundamentals and problem solving.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience & Leadership -->
+          <div class="timeline-col">
+            <h3 class="timeline-heading">Experience &amp; Leadership</h3>
+            <div class="timeline">
+              <div class="timeline-item glass-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-year">Trainee</span>
+                  <span class="timeline-loc">Hyderabad</span>
+                </div>
+                <h4>Java Full Stack Development Trainee</h4>
+                <p class="timeline-org">Codegnan IT Solutions</p>
+                <p class="timeline-desc">Completed hands-on training in Java, OOP, HTML, CSS, JavaScript, and MySQL. Built end-to-end web apps using Git for version control and debugging.</p>
+              </div>
+
+              <div class="timeline-item glass-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-year">Team Lead</span>
+                  <span class="timeline-loc">4-Member Team</span>
+                </div>
+                <h4>Flight Finder Project Lead</h4>
+                <p class="timeline-org">Full-Stack Application</p>
+                <p class="timeline-desc">Led a 4-member team, coordinating development, JSON/Java ArrayList data management, and frontend-backend integration.</p>
+              </div>
+
+              <div class="timeline-item glass-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-year">Presenter</span>
+                  <span class="timeline-loc">Technical Paper</span>
+                </div>
+                <h4>LLM-KGMQA Research Presenter</h4>
+                <p class="timeline-org">Technical Paper Presentations</p>
+                <p class="timeline-desc">Presented the LLM-based Medical Question Answering System in technical paper presentations and participated in coding activities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-watermark">MY SKILLS</span>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">Filter by domain to explore my proficiency across backend, frontend, databases, and cloud.</p>
+        </div>
+
+        <div class="skill-tabs reveal" role="tablist">
+          <button class="tab-btn active" data-filter="all">All Skills</button>
+          <button class="tab-btn" data-filter="backend">Backend &amp; Java</button>
+          <button class="tab-btn" data-filter="frontend">Frontend</button>
+          <button class="tab-btn" data-filter="data">Databases &amp; Cloud</button>
+        </div>
+
+        <div class="skills-grid reveal" id="skillsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS / PROJECTS SECTION -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-watermark">WORKS</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Click any project card to inspect architecture highlights, benchmarks, and tech stack.</p>
+        </div>
+
+        <div class="works-grid reveal" id="worksGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-watermark">FAQ'S</span>
+          <h2 class="section-title">Frequently Asked</h2>
+          <p class="section-subtitle">Quick answers about my background, tech stack, and availability.</p>
+        </div>
+
+        <div class="faq-container glass-card reveal">
+          <div class="faq-questions" id="faqQuestions"></div>
+          <div class="faq-answer-panel" id="faqAnswerPanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-watermark">CONTACT ME</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">Looking for a dedicated Java Full Stack Developer? Let's connect and build something great.</p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-info-list">
+            <div class="contact-item glass-card">
+              <div class="neon-icon-ring sm">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4>Location</h4>
+                <p>Hyderabad, Telangana, India</p>
+              </div>
+            </div>
+
+            <div class="contact-item glass-card">
+              <div class="neon-icon-ring sm">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:chadalawadamahalakshmi78@gmail.com">chadalawadamahalakshmi78@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item glass-card">
+              <div class="neon-icon-ring sm">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:+919390979849">+91-9390979849</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item glass-card">
+              <div class="neon-icon-ring sm">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <div>
+                <h4>GitHub</h4>
+                <p><a href="https://github.com/mahalakshmi784" target="_blank" rel="noopener">github.com/mahalakshmi784</a></p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card" id="contactForm">
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input type="email" name="email" placeholder="Your Email" required />
+            </div>
+            <div class="form-row">
+              <input type="tel" name="phone" placeholder="Your Phone" />
+              <input type="text" name="subject" placeholder="Subject" required />
+            </div>
+            <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            <button type="submit" class="btn btn-accent">Send Message</button>
+            <p class="form-status" id="formStatus"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Mahalakshmi Chadalawada. All rights reserved.</p>
+    <div class="container footer-inner">
+      <p class="footer-tagline" id="footerTagline">Java Full Stack Developer • Spring Boot • React.js • AI-Driven Apps</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#resume">Resume</a>
+        <a href="#skills">Skills</a>
+        <a href="#works">Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Mahalakshmi Chadalawada. Built with precision.</p>
     </div>
+    <div class="footer-watermark" aria-hidden="true">MAHALAKSHMI</div>
   </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="closeProjectModal" aria-label="Close Modal">&times;</button>
+      <div class="modal-body" id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- RESUME MODAL -->
+  <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
+    <div class="modal-card glass-card resume-modal-card">
+      <button class="modal-close" id="closeResumeModal" aria-label="Close Resume">&times;</button>
+      <div class="resume-preview">
+        <div class="resume-header-bar">
+          <div>
+            <h2>MAHALAKSHMI CHADALAWADA</h2>
+            <p>Hyderabad | +91-9390979849 | chadalawadamahalakshmi78@gmail.com | github.com/mahalakshmi784</p>
+          </div>
+          <button class="btn btn-accent btn-sm" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="resume-section-block">
+          <h4>PROFESSIONAL SUMMARY</h4>
+          <p>Aspiring Java Full Stack Developer and Information Technology graduate with a strong foundation in Java, Spring Boot, HTML, CSS, JavaScript, SQL, REST APIs and core computer science concepts. Interested in full stack development and AI-driven applications.</p>
+        </div>
+        <div class="resume-section-block">
+          <h4>EXPERIENCE</h4>
+          <p><strong>Java Full Stack Development Trainee — Codegnan IT Solutions</strong></p>
+          <ul>
+            <li>Completed hands-on training in Java, OOP, HTML, CSS, JavaScript, and MySQL.</li>
+            <li>Practised building web applications end to end, from UI to backend logic and database.</li>
+            <li>Used Git for version control and worked on debugging and troubleshooting code.</li>
+          </ul>
+        </div>
+        <div class="resume-section-block">
+          <h4>PROJECTS</h4>
+          <p><strong>LLM-KGMQA | LLM-based Medical Question Answering System</strong> — 98% accuracy, 95% F1-score, EM 91.2%, nDCG 0.97, 720 ms latency using LLMs, Knowledge Graphs, ICD-10, ICD-11, SNOMED CT.</p>
+          <p><strong>Flight Finder | Flight Search Application</strong> — HTML, CSS, JavaScript, Java, JSON, ArrayList.</p>
+        </div>
+        <div class="resume-section-block">
+          <h4>EDUCATION &amp; CERTIFICATIONS</h4>
+          <p><strong>B.Tech, Information Technology (2022–2026)</strong> — Vignan’s Lara Institute of Technology and Science | CGPA: 8.3</p>
+          <p>Certifications: Java Full Stack Development (Codegnan IT Solutions) • Java and Python Programming (NPTEL)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING CHATBOT WIDGET (Left Edge) -->
+  <button class="chatbot-fab" id="chatbotFab" aria-label="Open Assistant" title="Ask about Mahalakshmi">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+
+  <div class="chatbot-window glass-card" id="chatbotWindow" aria-hidden="true">
+    <div class="chatbot-header">
+      <div>
+        <strong>Maha's Assistant</strong>
+        <span>Ask about skills, projects &amp; experience</span>
+      </div>
+      <button id="chatbotClose" aria-label="Close Chat">&times;</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chat-msg bot">Hi! I'm Mahalakshmi's portfolio assistant. How can I help you today?</div>
+    </div>
+    <div class="chatbot-presets" id="chatbotPresets">
+      <button class="preset-chip">What are your core skills?</button>
+      <button class="preset-chip">Tell me about LLM-KGMQA</button>
+      <button class="preset-chip">Are you open to work?</button>
+    </div>
+    <form class="chatbot-input-row" id="chatbotForm">
+      <input type="text" id="chatbotInput" placeholder="Type a message..." autocomplete="off" />
+      <button type="submit" aria-label="Send">→</button>
+    </form>
+  </div>
+
+  <!-- SCROLL TO TOP BUTTON (Bottom Right) -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
 
   <script src="script.js"></script>
 </body>
