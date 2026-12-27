@@ -39,16 +39,18 @@ function showToast(msg) {
   liveToast.show();
 }
 
-// 2. Scroll Progress, Active Nav & Back-to-Top
+// 2. Scroll Progress, Header Shadow, Active Nav & Back-to-Top
 const scrollProgress = document.getElementById('scrollProgress');
 const scrollTopBtn = document.getElementById('scrollTopBtn');
 const footerTopBtn = document.getElementById('footerTopBtn');
+const siteHeader = document.querySelector('.site-header');
 
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   scrollProgress.style.width = `${docHeight > 0 ? (y / docHeight) * 100 : 0}%`;
   scrollTopBtn.classList.toggle('visible', y > 360);
+  siteHeader.classList.toggle('scrolled', y > 16);
 });
 
 scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -77,24 +79,49 @@ document.querySelectorAll('.mobile-nav-link').forEach((link) => {
   });
 });
 
-// 3. Rotating Hero Role
-const roles = ['Full Stack Developer', 'Java & Spring Boot Developer', 'Applied AI Builder'];
+// 3. Rotating Hero Role (without "Applied AI Builder" / "Spring Boot")
+const roles = ['Full Stack Developer', 'Java Developer', 'Web Developer'];
 let roleIdx = 0;
 const rotatingRole = document.getElementById('rotatingRole');
 setInterval(() => {
   roleIdx = (roleIdx + 1) % roles.length;
   rotatingRole.style.opacity = '0';
+  rotatingRole.style.transform = 'translateY(4px)';
   setTimeout(() => {
     rotatingRole.textContent = roles[roleIdx];
     rotatingRole.style.opacity = '1';
-  }, 180);
+    rotatingRole.style.transform = 'translateY(0)';
+  }, 200);
 }, 3200);
+
+// Subtle Stat Counter Animation
+function animateCounters() {
+  document.querySelectorAll('.count-up').forEach((el) => {
+    const target = parseFloat(el.dataset.target);
+    const decimals = Number(el.dataset.decimals || 0);
+    const suffix = el.dataset.suffix || '';
+    const duration = 900;
+    const start = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      el.textContent = `${current.toFixed(decimals)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setTimeout(animateCounters, 250);
+}
 
 // 4. About Tabs
 const storyContent = {
   journey: {
     title: 'From coursework to full-stack apps',
-    text: 'I completed my B.Tech in Information Technology (8.3 CGPA) at Vignan’s Lara Institute and trained in Java Full Stack Development at Codegnan IT Solutions, building web apps with Java, Spring Boot, React.js, and MySQL.'
+    text: 'I completed my B.Tech in Information Technology (8.3 CGPA) at Vignan’s Lara Institute and trained in Java Full Stack Development at Codegnan IT Solutions, building web apps with Java, React.js, HTML, CSS, JavaScript, and MySQL.'
   },
   strengths: {
     title: 'Practical debugging and teamwork',
@@ -102,14 +129,19 @@ const storyContent = {
   },
   goals: {
     title: 'Entry-level Full Stack or Java role',
-    text: 'Looking to join a product or engineering team where I can ship reliable web features, learn from experienced developers, and keep working on grounded AI systems like LLM-KGMQA.'
+    text: 'Looking to join a product or engineering team where I can ship reliable web features, learn from experienced developers, and grow across both frontend and backend engineering.'
   }
 };
 
 const storyPanel = document.getElementById('storyPanel');
-function renderStory(key = 'journey') {
+function renderStory(key = 'journey', animate = false) {
   const s = storyContent[key];
+  storyPanel.classList.remove('swap-in');
   storyPanel.innerHTML = `<h3 class="h5 fw-semibold mb-2">${s.title}</h3><p class="text-muted-custom mb-0">${s.text}</p>`;
+  if (animate) {
+    void storyPanel.offsetWidth;
+    storyPanel.classList.add('swap-in');
+  }
 }
 renderStory('journey');
 
@@ -117,17 +149,16 @@ document.querySelectorAll('.story-tab').forEach((tab) => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.story-tab').forEach((t) => t.classList.remove('active'));
     tab.classList.add('active');
-    renderStory(tab.dataset.story);
+    renderStory(tab.dataset.story, true);
   });
 });
 
-// 5. Skills with Animated Progress Bars
+// 5. Skills with Animated Progress Bars (No Spring Boot, No TypeScript)
 const skillsData = [
-  { name: 'Java & Advanced Java', cat: 'languages', label: 'Language', level: 88, detail: 'OOP, collections (ArrayList), and backend logic for Flight Finder and Spring Boot services.' },
+  { name: 'Java & Advanced Java', cat: 'languages', label: 'Language', level: 88, detail: 'OOP, collections (ArrayList), exception handling, and backend logic for Flight Finder.' },
   { name: 'HTML5, CSS3 & Bootstrap', cat: 'frontend', label: 'Frontend', level: 90, detail: 'Responsive layouts, clean CSS systems, and accessible UI components.' },
-  { name: 'SQL & MySQL', cat: 'database', label: 'Database', level: 85, detail: 'Relational schema design, joins, and CRUD persistence across Java projects.' },
-  { name: 'JavaScript & TypeScript', cat: 'languages', label: 'Language', level: 82, detail: 'ES6+, async API calls, DOM scripting, and structured UI code.' },
-  { name: 'Spring Boot', cat: 'backend', label: 'Backend', level: 80, detail: 'Layered RESTful APIs and MySQL-backed Java web applications.' },
+  { name: 'SQL & MySQL', cat: 'database', label: 'Database', level: 85, detail: 'Relational schema design, joins, and CRUD persistence across web projects.' },
+  { name: 'JavaScript', cat: 'languages', label: 'Language', level: 82, detail: 'ES6+, async API calls, DOM scripting, and interactive UI logic.' },
   { name: 'React.js', cat: 'frontend', label: 'Frontend', level: 78, detail: 'Reusable components, state handling, and responsive single-page apps.' },
   { name: 'Python', cat: 'languages', label: 'Language', level: 76, detail: 'NPTEL-certified programming used for data prep and LLM-KGMQA experiments.' },
   { name: 'Node.js & REST APIs', cat: 'backend', label: 'Backend', level: 75, detail: 'HTTP endpoints, JSON contracts, and frontend-backend integration.' },
@@ -137,13 +168,24 @@ const skillsData = [
 
 const skillsGrid = document.getElementById('skillsGrid');
 const skillDetailText = document.getElementById('skillDetailText');
+let skillsAnimatedOnce = false;
 
-function renderSkills(cat = 'all') {
+function fillSkillBars() {
+  requestAnimationFrame(() => {
+    skillsGrid.querySelectorAll('.skill-fill').forEach((bar, i) => {
+      setTimeout(() => {
+        bar.style.width = `${bar.dataset.level}%`;
+      }, i * 45);
+    });
+  });
+}
+
+function renderSkills(cat = 'all', triggerFill = true) {
   const list = cat === 'all' ? skillsData : skillsData.filter((s) => s.cat === cat);
   skillsGrid.innerHTML = list
     .map(
-      (s) => `
-      <div class="col-md-6 col-lg-4">
+      (s, i) => `
+      <div class="col-md-6 col-lg-4 reveal visible" style="--reveal-delay: ${i * 0.04}s;">
         <button type="button" class="skill-progress-card h-100" data-skill="${s.name}">
           <div class="d-flex justify-content-between align-items-start gap-2">
             <div>
@@ -161,12 +203,7 @@ function renderSkills(cat = 'all') {
     )
     .join('');
 
-  // Trigger smooth progress bar fill
-  requestAnimationFrame(() => {
-    skillsGrid.querySelectorAll('.skill-fill').forEach((bar) => {
-      bar.style.width = `${bar.dataset.level}%`;
-    });
-  });
+  if (triggerFill) fillSkillBars();
 
   document.querySelectorAll('.skill-progress-card').forEach((card) => {
     card.addEventListener('click', () => {
@@ -179,17 +216,30 @@ function renderSkills(cat = 'all') {
     });
   });
 }
-renderSkills();
+renderSkills('all', false);
+
+const skillsObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !skillsAnimatedOnce) {
+        skillsAnimatedOnce = true;
+        fillSkillBars();
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+skillsObserver.observe(document.getElementById('skills'));
 
 document.querySelectorAll('[data-skill-cat]').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-skill-cat]').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    renderSkills(btn.dataset.skillCat);
+    renderSkills(btn.dataset.skillCat, true);
   });
 });
 
-// 6. Projects, Slider & Pipeline
+// 6. Projects, Slider & Pipeline (Removed "Java Full Stack Web Labs")
 const projectsData = [
   {
     id: 'llm-kgmqa',
@@ -216,19 +266,6 @@ const projectsData = [
     features: ['Search by source, destination & date', 'Java ArrayList & JSON data handling', 'End-to-end team coordination'],
     tech: ['Java', 'HTML5', 'CSS3', 'JavaScript', 'JSON'],
     github: 'https://github.com/mahalakshmi784'
-  },
-  {
-    id: 'codegnan-suite',
-    cats: ['java', 'frontend'],
-    tag: 'Java Full Stack',
-    metric: 'Codegnan Capstone',
-    title: 'Java Full Stack Web Labs',
-    subtitle: 'Spring Boot & MySQL Applications',
-    description: 'Web applications built during Codegnan training connecting responsive UIs with Spring Boot REST APIs and MySQL.',
-    contribution: 'Implemented OOP backend services, CRUD APIs, MySQL schemas, and Git version control.',
-    features: ['Spring Boot RESTful endpoints', 'MySQL CRUD persistence', 'Responsive frontend integration'],
-    tech: ['Java', 'Spring Boot', 'REST APIs', 'MySQL', 'Git'],
-    github: 'https://github.com/mahalakshmi784'
   }
 ];
 
@@ -242,7 +279,7 @@ document.getElementById('carouselInner').innerHTML = projectsData
           <span class="font-monospace small text-muted-custom">${p.metric}</span>
         </div>
         <h3 class="h4 fw-semibold mb-1">${p.title} — ${p.subtitle}</h3>
-        <p class="text-muted-custom mb-3" style="max-width: 660px;">${p.description}</p>
+        <p class="text-muted-custom mb-3" style="max-width: 640px;">${p.description}</p>
         <div>
           <button class="btn btn-primary-custom btn-sm open-project-modal" data-id="${p.id}" type="button">
             View Details
@@ -266,7 +303,10 @@ document.querySelectorAll('.pipeline-step').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.pipeline-step').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
+    pipelineDesc.classList.remove('swap-in');
     pipelineDesc.textContent = pipelineDetails[Number(btn.dataset.pipe)];
+    void pipelineDesc.offsetWidth;
+    pipelineDesc.classList.add('swap-in');
   });
 });
 
@@ -295,8 +335,8 @@ function renderProjects(filter = 'all') {
   const list = filter === 'all' ? projectsData : projectsData.filter((p) => p.cats.includes(filter));
   worksGrid.innerHTML = list
     .map(
-      (p) => `
-      <div class="col-md-6 col-lg-4">
+      (p, i) => `
+      <div class="col-md-6 reveal visible" style="--reveal-delay: ${i * 0.08}s;">
         <article class="surface-card project-card" data-id="${p.id}">
           <div class="project-top">
             <span class="mono-tag">${p.tag}</span>
@@ -305,6 +345,7 @@ function renderProjects(filter = 'all') {
           <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
             <h3 class="h5 fw-semibold mb-1">${p.title}</h3>
             <p class="small text-muted-custom mb-3">${p.subtitle}</p>
+            <p class="small text-muted-custom mb-3">${p.description}</p>
             <div class="d-flex flex-wrap gap-1 mb-3">${p.tech.map((t) => `<span class="plain-chip">${t}</span>`).join('')}</div>
             <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
               <span class="small fw-medium" style="color: var(--accent-deep);">Details &rarr;</span>
@@ -333,27 +374,14 @@ document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
   });
 });
 
-// 7. Design Palette Swatch Copy
-document.querySelectorAll('.swatch-card').forEach((card) => {
-  card.addEventListener('click', async () => {
-    const hex = card.dataset.hex;
-    try {
-      await navigator.clipboard.writeText(hex);
-      showToast(`Copied ${hex}`);
-    } catch {
-      showToast(`Color: ${hex}`);
-    }
-  });
-});
-
-// 8. Quick Search Modal
+// 7. Quick Search Modal
 const cmdModal = new bootstrap.Modal(document.getElementById('cmdModal'));
 const cmdSearchInput = document.getElementById('cmdSearchInput');
 const cmdList = document.getElementById('cmdList');
 const commands = [
   { label: 'Go to Projects', action: () => document.querySelector('#works').scrollIntoView({ behavior: 'smooth' }) },
   { label: 'Go to Skills', action: () => document.querySelector('#skills').scrollIntoView({ behavior: 'smooth' }) },
-  { label: 'Go to Design & Palette', action: () => document.querySelector('#design').scrollIntoView({ behavior: 'smooth' }) },
+  { label: 'Go to Certifications', action: () => document.querySelector('#certifications').scrollIntoView({ behavior: 'smooth' }) },
   { label: 'Go to Resume', action: () => document.querySelector('#resume').scrollIntoView({ behavior: 'smooth' }) },
   { label: 'Quick Inquiry Form', action: () => openHireModal() },
   { label: 'Copy Email Address', action: () => copyEmail() },
@@ -391,7 +419,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// 9. EmailJS Delivery Helper
+// 8. EmailJS Delivery Helper
 async function sendEmailWithEmailJS({ name, email, subject, message }) {
   if (!isEmailJSConfigured) {
     const err = new Error('EMAILJS_NOT_CONFIGURED');
@@ -409,7 +437,7 @@ async function sendEmailWithEmailJS({ name, email, subject, message }) {
   });
 }
 
-// 10. Quick Inquiry Modal
+// 9. Quick Inquiry Modal
 const hireModal = new bootstrap.Modal(document.getElementById('hireModal'));
 const hireStepChoose = document.getElementById('hireStepChoose');
 const hireStepForm = document.getElementById('hireStepForm');
@@ -472,23 +500,19 @@ document.getElementById('hireContactForm').addEventListener('submit', async (e) 
       message
     });
     hireFormStatus.style.color = '#15803d';
-    hireFormStatus.textContent = 'Message sent via EmailJS. Thank you!';
+    hireFormStatus.textContent = 'Message sent! Thank you.';
     e.target.reset();
-  } catch (err) {
+  } catch {
     hireFormStatus.style.color = '#b91c1c';
     const mailto = `mailto:chadalawadamahalakshmi78@gmail.com?subject=${encodeURIComponent(hireModeTag.textContent)}&body=${encodeURIComponent(message)}`;
-    if (err.code === 'EMAILJS_NOT_CONFIGURED') {
-      hireFormStatus.innerHTML = `EmailJS keys aren’t configured yet. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
-    } else {
-      hireFormStatus.innerHTML = `Could not send right now. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
-    }
+    hireFormStatus.innerHTML = `Could not send directly right now. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
   } finally {
     btn.disabled = false;
     btn.textContent = 'Send Message';
   }
 });
 
-// Main Contact Form (EmailJS)
+// Main Contact Form
 document.getElementById('contactForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = document.getElementById('cName').value.trim();
@@ -514,16 +538,12 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
       message
     });
     status.style.color = '#15803d';
-    status.textContent = 'Message sent via EmailJS. Thank you!';
+    status.textContent = 'Message sent! Thank you.';
     e.target.reset();
-  } catch (err) {
+  } catch {
     status.style.color = '#b91c1c';
     const mailto = `mailto:chadalawadamahalakshmi78@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-    if (err.code === 'EMAILJS_NOT_CONFIGURED') {
-      status.innerHTML = `EmailJS keys aren’t configured yet. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
-    } else {
-      status.innerHTML = `Could not send right now. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
-    }
+    status.innerHTML = `Could not send directly right now. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
   } finally {
     btn.disabled = false;
     btn.textContent = 'Send Message';
@@ -551,7 +571,7 @@ document.querySelectorAll('.copy-phone-btn').forEach((btn) => {
   });
 });
 
-// 11. Minimal FAQ Drawer
+// 10. Minimal FAQ Drawer
 const chatbotFab = document.getElementById('chatbotFab');
 const chatbotWindow = document.getElementById('chatbotWindow');
 const chatbotMessages = document.getElementById('chatbotMessages');
@@ -569,7 +589,7 @@ function replyToUser(text) {
   const lower = text.toLowerCase();
   let reply = 'Use the Contact form or email chadalawadamahalakshmi78@gmail.com directly.';
   if (lower.includes('skill') || lower.includes('java')) {
-    reply = 'Java, Spring Boot, React.js, Node.js, TypeScript, MySQL, MongoDB, Git, and AWS.';
+    reply = 'Java, React.js, Node.js, JavaScript, Python, SQL/MySQL, MongoDB, Git, and AWS.';
   } else if (lower.includes('llm') || lower.includes('project')) {
     reply = 'LLM-KGMQA (98% accuracy, 95% F1) and Flight Finder System (4-member Team Lead).';
   } else if (lower.includes('work') || lower.includes('open')) {
@@ -596,9 +616,22 @@ document.getElementById('chatbotForm').addEventListener('submit', (e) => {
   replyToUser(val);
 });
 
-// 12. Subtle Scroll Reveal
+// 11. Staggered Scroll Reveal
+document.querySelectorAll('.stagger-group').forEach((group) => {
+  group.querySelectorAll('.reveal').forEach((el, idx) => {
+    el.style.setProperty('--reveal-delay', `${idx * 0.08}s`);
+  });
+});
+
 const revealObserver = new IntersectionObserver(
-  (entries) => entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); }),
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
   { threshold: 0.08 }
 );
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
