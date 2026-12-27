@@ -1,3 +1,25 @@
+// =========================================================
+// EmailJS Configuration
+// Replace these three placeholder values with your EmailJS
+// account credentials from https://dashboard.emailjs.com/
+// =========================================================
+const EMAILJS_CONFIG = {
+  publicKey: 'YOUR_EMAILJS_PUBLIC_KEY',
+  serviceId: 'YOUR_EMAILJS_SERVICE_ID',
+  templateId: 'YOUR_EMAILJS_TEMPLATE_ID'
+};
+
+const isEmailJSConfigured =
+  typeof emailjs !== 'undefined' &&
+  EMAILJS_CONFIG.publicKey &&
+  !EMAILJS_CONFIG.publicKey.startsWith('YOUR_') &&
+  !EMAILJS_CONFIG.serviceId.startsWith('YOUR_') &&
+  !EMAILJS_CONFIG.templateId.startsWith('YOUR_');
+
+if (isEmailJSConfigured) {
+  emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+}
+
 // 1. Theme Toggle (Default: Light)
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById('themeToggle');
@@ -10,7 +32,7 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('portfolio-theme', next);
 });
 
-const liveToast = new bootstrap.Toast(document.getElementById('liveToast'), { delay: 2600 });
+const liveToast = new bootstrap.Toast(document.getElementById('liveToast'), { delay: 2400 });
 const toastBody = document.getElementById('toastBody');
 function showToast(msg) {
   toastBody.textContent = msg;
@@ -26,13 +48,13 @@ window.addEventListener('scroll', () => {
   const y = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   scrollProgress.style.width = `${docHeight > 0 ? (y / docHeight) * 100 : 0}%`;
-  scrollTopBtn.classList.toggle('visible', y > 380);
+  scrollTopBtn.classList.toggle('visible', y > 360);
 });
 
 scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 footerTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-const navLinks = document.querySelectorAll('.navbar-glass .nav-link');
+const navLinks = document.querySelectorAll('.site-header .nav-link');
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -56,7 +78,7 @@ document.querySelectorAll('.mobile-nav-link').forEach((link) => {
 });
 
 // 3. Rotating Hero Role
-const roles = ['Full Stack Developer', 'Java & Spring Boot Engineer', 'AI & LLM Builder'];
+const roles = ['Full Stack Developer', 'Java & Spring Boot Developer', 'Applied AI Builder'];
 let roleIdx = 0;
 const rotatingRole = document.getElementById('rotatingRole');
 setInterval(() => {
@@ -66,28 +88,28 @@ setInterval(() => {
     rotatingRole.textContent = roles[roleIdx];
     rotatingRole.style.opacity = '1';
   }, 180);
-}, 3000);
+}, 3200);
 
-// 4. Concise About Story Tabs
+// 4. About Tabs
 const storyContent = {
   journey: {
-    title: 'Core CS to Full-Stack & AI',
-    text: 'B.Tech IT graduate (8.3 CGPA) from Vignan’s Lara Institute. Trained in Java Full Stack Development at Codegnan IT Solutions—building end-to-end apps with Java, Spring Boot, React.js, and MySQL.'
+    title: 'From coursework to full-stack apps',
+    text: 'I completed my B.Tech in Information Technology (8.3 CGPA) at Vignan’s Lara Institute and trained in Java Full Stack Development at Codegnan IT Solutions, building web apps with Java, Spring Boot, React.js, and MySQL.'
   },
   strengths: {
-    title: 'Problem Solving & Team Leadership',
-    text: 'Led a 4-member team on Flight Finder, aligning UI with Java backend logic. Strong in OOP, REST APIs, Git workflows, and systematic debugging.'
+    title: 'Practical debugging and teamwork',
+    text: 'I led a 4-member team on Flight Finder, connecting frontend screens to Java backend search logic. I’m comfortable with OOP, REST APIs, Git workflows, and breaking down problems step by step.'
   },
   goals: {
-    title: 'Impactful Web Apps & Grounded AI',
-    text: 'Seeking a Full Stack Developer role to build reliable products and explore Knowledge-Graph-grounded AI systems like LLM-KGMQA.'
+    title: 'Entry-level Full Stack or Java role',
+    text: 'Looking to join a product or engineering team where I can ship reliable web features, learn from experienced developers, and keep working on grounded AI systems like LLM-KGMQA.'
   }
 };
 
 const storyPanel = document.getElementById('storyPanel');
 function renderStory(key = 'journey') {
   const s = storyContent[key];
-  storyPanel.innerHTML = `<h4 class="h5 fw-bold mb-2">${s.title}</h4><p class="text-muted-custom mb-0">${s.text}</p>`;
+  storyPanel.innerHTML = `<h3 class="h5 fw-semibold mb-2">${s.title}</h3><p class="text-muted-custom mb-0">${s.text}</p>`;
 }
 renderStory('journey');
 
@@ -99,18 +121,18 @@ document.querySelectorAll('.story-tab').forEach((tab) => {
   });
 });
 
-// 5. Skills Showcase
+// 5. Skills with Animated Progress Bars
 const skillsData = [
-  { name: 'Java & Advanced Java', cat: 'languages', label: 'Language', detail: 'OOP, collections (ArrayList), and backend logic for Flight Finder & Spring Boot services.' },
-  { name: 'Python', cat: 'languages', label: 'Language', detail: 'NPTEL-certified programming for AI/LLM and data workflows.' },
-  { name: 'JavaScript & TypeScript', cat: 'languages', label: 'Language', detail: 'Modern ES6+, async APIs, and type-safe UI components.' },
-  { name: 'SQL', cat: 'languages', label: 'Language', detail: 'Schema design, joins, and structured data queries.' },
-  { name: 'React.js', cat: 'frontend', label: 'Frontend', detail: 'Reusable UI components and responsive SPAs.' },
-  { name: 'HTML5, CSS3 & Bootstrap', cat: 'frontend', label: 'Frontend', detail: 'Responsive grids, glassmorphism, and accessible layouts.' },
-  { name: 'Spring Boot', cat: 'backend', label: 'Backend', detail: 'Layered RESTful APIs and database-backed Java services.' },
-  { name: 'Node.js & REST APIs', cat: 'backend', label: 'Backend', detail: 'Clean HTTP endpoints, JSON contracts, and API integration.' },
-  { name: 'MySQL & MongoDB', cat: 'database', label: 'Database', detail: 'Relational SQL and NoSQL document persistence.' },
-  { name: 'Git, GitHub & AWS', cat: 'tools', label: 'Cloud & Tools', detail: 'Version control, debugging, and cloud deployment fundamentals.' }
+  { name: 'Java & Advanced Java', cat: 'languages', label: 'Language', level: 88, detail: 'OOP, collections (ArrayList), and backend logic for Flight Finder and Spring Boot services.' },
+  { name: 'HTML5, CSS3 & Bootstrap', cat: 'frontend', label: 'Frontend', level: 90, detail: 'Responsive layouts, clean CSS systems, and accessible UI components.' },
+  { name: 'SQL & MySQL', cat: 'database', label: 'Database', level: 85, detail: 'Relational schema design, joins, and CRUD persistence across Java projects.' },
+  { name: 'JavaScript & TypeScript', cat: 'languages', label: 'Language', level: 82, detail: 'ES6+, async API calls, DOM scripting, and structured UI code.' },
+  { name: 'Spring Boot', cat: 'backend', label: 'Backend', level: 80, detail: 'Layered RESTful APIs and MySQL-backed Java web applications.' },
+  { name: 'React.js', cat: 'frontend', label: 'Frontend', level: 78, detail: 'Reusable components, state handling, and responsive single-page apps.' },
+  { name: 'Python', cat: 'languages', label: 'Language', level: 76, detail: 'NPTEL-certified programming used for data prep and LLM-KGMQA experiments.' },
+  { name: 'Node.js & REST APIs', cat: 'backend', label: 'Backend', level: 75, detail: 'HTTP endpoints, JSON contracts, and frontend-backend integration.' },
+  { name: 'MongoDB', cat: 'database', label: 'Database', level: 70, detail: 'Document-based NoSQL storage for flexible web app schemas.' },
+  { name: 'Git, GitHub & AWS', cat: 'tools', label: 'Tools & Cloud', level: 78, detail: 'Version control, team branching, debugging, and basic cloud deployment.' }
 ];
 
 const skillsGrid = document.getElementById('skillsGrid');
@@ -121,22 +143,39 @@ function renderSkills(cat = 'all') {
   skillsGrid.innerHTML = list
     .map(
       (s) => `
-      <div class="col-6 col-md-4 col-lg-3">
-        <button type="button" class="skill-card-btn h-100" data-skill="${s.name}">
-          <span class="soft-badge mb-2">${s.label}</span>
-          <h6 class="fw-bold mb-0">${s.name}</h6>
+      <div class="col-md-6 col-lg-4">
+        <button type="button" class="skill-progress-card h-100" data-skill="${s.name}">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <span class="mono-tag mb-1">${s.label}</span>
+              <h3 class="h6 fw-semibold mb-0 mt-1">${s.name}</h3>
+            </div>
+            <span class="skill-pct">${s.level}%</span>
+          </div>
+          <div class="skill-track" role="progressbar" aria-valuenow="${s.level}" aria-valuemin="0" aria-valuemax="100" aria-label="${s.name} proficiency">
+            <div class="skill-fill" data-level="${s.level}"></div>
+          </div>
         </button>
       </div>
     `
     )
     .join('');
 
-  document.querySelectorAll('.skill-card-btn').forEach((card) => {
+  // Trigger smooth progress bar fill
+  requestAnimationFrame(() => {
+    skillsGrid.querySelectorAll('.skill-fill').forEach((bar) => {
+      bar.style.width = `${bar.dataset.level}%`;
+    });
+  });
+
+  document.querySelectorAll('.skill-progress-card').forEach((card) => {
     card.addEventListener('click', () => {
-      document.querySelectorAll('.skill-card-btn').forEach((c) => c.classList.remove('selected'));
+      document.querySelectorAll('.skill-progress-card').forEach((c) => c.classList.remove('selected'));
       card.classList.add('selected');
       const found = skillsData.find((s) => s.name === card.dataset.skill);
-      if (found) skillDetailText.innerHTML = `<strong>${found.name}:</strong> ${found.detail}`;
+      if (found) {
+        skillDetailText.innerHTML = `<strong>${found.name} (${found.level}%):</strong> ${found.detail}`;
+      }
     });
   });
 }
@@ -150,7 +189,7 @@ document.querySelectorAll('[data-skill-cat]').forEach((btn) => {
   });
 });
 
-// 6. Projects, Carousel & Interactive 4-Step Pipeline
+// 6. Projects, Slider & Pipeline
 const projectsData = [
   {
     id: 'llm-kgmqa',
@@ -158,9 +197,9 @@ const projectsData = [
     tag: 'AI & Knowledge Graphs',
     metric: '98% Accuracy · 95% F1',
     title: 'LLM-KGMQA',
-    subtitle: 'Multilingual Medical Intelligence System',
-    description: 'Pairs Large Language Models with clinical Knowledge Graphs (ICD-10, ICD-11, SNOMED CT) to ground answers in verified medical data.',
-    contribution: 'Built the 4-step retrieval pipeline and presented the research in technical paper presentations.',
+    subtitle: 'Multilingual Medical QA System',
+    description: 'Pairs Large Language Models with clinical Knowledge Graphs (ICD-10, ICD-11, SNOMED CT) so answers stay grounded in verified medical data.',
+    contribution: 'Built the 4-step retrieval pipeline and presented the work in technical paper presentations.',
     features: ['98% accuracy, 95% F1-score', '91.2% EM, 0.97 nDCG, 720 ms latency', 'Multilingual clinical query support'],
     tech: ['LLMs', 'Knowledge Graphs', 'ICD-10/11', 'SNOMED CT', 'Python'],
     github: 'https://github.com/mahalakshmi784'
@@ -172,8 +211,8 @@ const projectsData = [
     metric: 'Team Lead (4 Devs)',
     title: 'Flight Finder System',
     subtitle: 'Flight Search & Filtering Web App',
-    description: 'Full-stack flight search application using HTML, CSS, JavaScript, and Java (ArrayList & JSON) for fast route filtering.',
-    contribution: 'Led a 4-member team—building UI pages, Java search logic, and frontend-backend integration.',
+    description: 'Flight search web app using HTML, CSS, JavaScript, and Java (ArrayList & JSON) for route and schedule filtering.',
+    contribution: 'Led a 4-member team — handling UI pages, Java search logic, and frontend-backend integration.',
     features: ['Search by source, destination & date', 'Java ArrayList & JSON data handling', 'End-to-end team coordination'],
     tech: ['Java', 'HTML5', 'CSS3', 'JavaScript', 'JSON'],
     github: 'https://github.com/mahalakshmi784'
@@ -184,8 +223,8 @@ const projectsData = [
     tag: 'Java Full Stack',
     metric: 'Codegnan Capstone',
     title: 'Java Full Stack Web Labs',
-    subtitle: 'End-to-End Spring Boot & MySQL Apps',
-    description: 'Web applications built during Codegnan training connecting responsive interfaces with Java/Spring Boot REST APIs and MySQL.',
+    subtitle: 'Spring Boot & MySQL Applications',
+    description: 'Web applications built during Codegnan training connecting responsive UIs with Spring Boot REST APIs and MySQL.',
     contribution: 'Implemented OOP backend services, CRUD APIs, MySQL schemas, and Git version control.',
     features: ['Spring Boot RESTful endpoints', 'MySQL CRUD persistence', 'Responsive frontend integration'],
     tech: ['Java', 'Spring Boot', 'REST APIs', 'MySQL', 'Git'],
@@ -199,14 +238,14 @@ document.getElementById('carouselInner').innerHTML = projectsData
     <div class="carousel-item ${idx === 0 ? 'active' : ''}">
       <div class="carousel-slide-card">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-          <span class="soft-badge">${p.tag}</span>
-          <span class="font-monospace small fw-semibold" style="color: var(--accent-deep);">${p.metric}</span>
+          <span class="mono-tag">${p.tag}</span>
+          <span class="font-monospace small text-muted-custom">${p.metric}</span>
         </div>
-        <h3 class="fw-bold mb-1">${p.title} — ${p.subtitle}</h3>
-        <p class="text-muted-custom mb-3" style="max-width: 680px;">${p.description}</p>
+        <h3 class="h4 fw-semibold mb-1">${p.title} — ${p.subtitle}</h3>
+        <p class="text-muted-custom mb-3" style="max-width: 660px;">${p.description}</p>
         <div>
-          <button class="btn btn-accent btn-sm open-project-modal" data-id="${p.id}" type="button">
-            View Details →
+          <button class="btn btn-primary-custom btn-sm open-project-modal" data-id="${p.id}" type="button">
+            View Details
           </button>
         </div>
       </div>
@@ -217,9 +256,9 @@ document.getElementById('carouselInner').innerHTML = projectsData
 
 const pipelineDetails = [
   'Step 1 — Medical Term Extraction: Identifies clinical entities and symptoms from multilingual user queries.',
-  'Step 2 — Standard Code Mapping: Normalizes extracted terms to ICD-10, ICD-11, and SNOMED CT clinical ontologies.',
+  'Step 2 — Standard Code Mapping: Normalizes extracted terms to ICD-10, ICD-11, and SNOMED CT ontologies.',
   'Step 3 — Knowledge Graph Retrieval: Queries verified medical graph relationships in ~720 ms (0.97 nDCG).',
-  'Step 4 — Grounded Answer Generation: Synthesizes accurate, citation-backed responses (98% accuracy, 95% F1).'
+  'Step 4 — Grounded Answer Generation: Produces citation-backed responses (98% accuracy, 95% F1).'
 ];
 const pipelineDesc = document.getElementById('pipelineDesc');
 pipelineDesc.textContent = pipelineDetails[0];
@@ -239,15 +278,15 @@ function openProjectDetails(id) {
   const p = projectsData.find((item) => item.id === id);
   if (!p) return;
   projectModalBody.innerHTML = `
-    <span class="soft-badge mb-2">${p.tag}</span>
-    <h3 class="fw-bold mb-1">${p.title}</h3>
-    <p class="text-muted-custom fw-semibold mb-3">${p.subtitle} · ${p.metric}</p>
+    <span class="mono-tag mb-2">${p.tag}</span>
+    <h3 class="h4 fw-semibold mb-1">${p.title}</h3>
+    <p class="text-muted-custom fw-medium mb-3">${p.subtitle} · ${p.metric}</p>
     <p class="text-muted-custom">${p.description}</p>
-    <h6 class="fw-bold mt-3">Contribution</h6>
+    <h6 class="fw-semibold mt-3">My Contribution</h6>
     <p class="text-muted-custom">${p.contribution}</p>
     <ul class="text-muted-custom">${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
-    <div class="d-flex flex-wrap gap-2 my-3">${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('')}</div>
-    <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-accent btn-sm">GitHub Profile ↗</a>
+    <div class="d-flex flex-wrap gap-2 my-3">${p.tech.map((t) => `<span class="plain-chip">${t}</span>`).join('')}</div>
+    <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-primary-custom btn-sm">GitHub Profile &rarr;</a>
   `;
   projectModal.show();
 }
@@ -258,18 +297,18 @@ function renderProjects(filter = 'all') {
     .map(
       (p) => `
       <div class="col-md-6 col-lg-4">
-        <article class="glass-panel project-card" data-id="${p.id}">
-          <div class="project-banner">
-            <span class="soft-badge align-self-start">${p.tag}</span>
-            <strong class="font-monospace small" style="color: var(--accent-deep);">${p.metric}</strong>
+        <article class="surface-card project-card" data-id="${p.id}">
+          <div class="project-top">
+            <span class="mono-tag">${p.tag}</span>
+            <span class="font-monospace small text-muted-custom">${p.metric}</span>
           </div>
-          <div class="p-4 d-flex flex-column flex-grow-1">
-            <h4 class="h5 fw-bold mb-1">${p.title}</h4>
+          <div class="p-4 pt-3 d-flex flex-column flex-grow-1">
+            <h3 class="h5 fw-semibold mb-1">${p.title}</h3>
             <p class="small text-muted-custom mb-3">${p.subtitle}</p>
-            <div class="d-flex flex-wrap gap-1 mb-3">${p.tech.map((t) => `<span class="tech-pill">${t}</span>`).join('')}</div>
-            <div class="mt-auto d-flex justify-content-between align-items-center">
-              <span class="small fw-bold" style="color: var(--accent-deep);">Details →</span>
-              <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-soft-outline btn-sm" onclick="event.stopPropagation()">GitHub ↗</a>
+            <div class="d-flex flex-wrap gap-1 mb-3">${p.tech.map((t) => `<span class="plain-chip">${t}</span>`).join('')}</div>
+            <div class="mt-auto d-flex justify-content-between align-items-center pt-2 border-top border-subtle">
+              <span class="small fw-medium" style="color: var(--accent-deep);">Details &rarr;</span>
+              <a href="${p.github}" target="_blank" rel="noopener" class="btn btn-outline-custom btn-sm" onclick="event.stopPropagation()">GitHub</a>
             </div>
           </div>
         </article>
@@ -283,7 +322,9 @@ function renderProjects(filter = 'all') {
   });
 }
 renderProjects();
-document.querySelectorAll('.open-project-modal').forEach((btn) => btn.addEventListener('click', () => openProjectDetails(btn.dataset.id)));
+document.querySelectorAll('.open-project-modal').forEach((btn) =>
+  btn.addEventListener('click', () => openProjectDetails(btn.dataset.id))
+);
 document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('[data-proj-filter]').forEach((b) => b.classList.remove('active'));
@@ -292,22 +333,40 @@ document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
   });
 });
 
-// 7. Command Palette (Ctrl+K)
+// 7. Design Palette Swatch Copy
+document.querySelectorAll('.swatch-card').forEach((card) => {
+  card.addEventListener('click', async () => {
+    const hex = card.dataset.hex;
+    try {
+      await navigator.clipboard.writeText(hex);
+      showToast(`Copied ${hex}`);
+    } catch {
+      showToast(`Color: ${hex}`);
+    }
+  });
+});
+
+// 8. Quick Search Modal
 const cmdModal = new bootstrap.Modal(document.getElementById('cmdModal'));
 const cmdSearchInput = document.getElementById('cmdSearchInput');
 const cmdList = document.getElementById('cmdList');
 const commands = [
   { label: 'Go to Projects', action: () => document.querySelector('#works').scrollIntoView({ behavior: 'smooth' }) },
   { label: 'Go to Skills', action: () => document.querySelector('#skills').scrollIntoView({ behavior: 'smooth' }) },
-  { label: 'Open Hire Me Experience', action: () => openHireModal() },
-  { label: 'Copy Email (chadalawadamahalakshmi78@gmail.com)', action: () => copyEmail() },
+  { label: 'Go to Design & Palette', action: () => document.querySelector('#design').scrollIntoView({ behavior: 'smooth' }) },
+  { label: 'Go to Resume', action: () => document.querySelector('#resume').scrollIntoView({ behavior: 'smooth' }) },
+  { label: 'Quick Inquiry Form', action: () => openHireModal() },
+  { label: 'Copy Email Address', action: () => copyEmail() },
   { label: 'Toggle Light / Dark Theme', action: () => themeToggle.click() }
 ];
 
 function renderCommands(q = '') {
   const filtered = commands.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
   cmdList.innerHTML = filtered
-    .map((c, idx) => `<button type="button" class="list-group-item list-group-item-action bg-transparent border-0" data-cmd="${idx}">${c.label}</button>`)
+    .map(
+      (c, idx) =>
+        `<button type="button" class="list-group-item list-group-item-action bg-transparent border-0 small" data-cmd="${idx}">${c.label}</button>`
+    )
     .join('');
   cmdList.querySelectorAll('[data-cmd]').forEach((el) => {
     el.addEventListener('click', () => {
@@ -332,20 +391,25 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// 8. Real Email Delivery via FormSubmit AJAX + Honest Status
-async function sendDirectEmail({ name, email, subject, message }) {
-  const res = await fetch('https://formsubmit.co/ajax/chadalawadamahalakshmi78@gmail.com', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ name, email, _subject: subject, message })
+// 9. EmailJS Delivery Helper
+async function sendEmailWithEmailJS({ name, email, subject, message }) {
+  if (!isEmailJSConfigured) {
+    const err = new Error('EMAILJS_NOT_CONFIGURED');
+    err.code = 'EMAILJS_NOT_CONFIGURED';
+    throw err;
+  }
+
+  return emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+    from_name: name,
+    from_email: email,
+    reply_to: email,
+    subject,
+    message,
+    to_email: 'chadalawadamahalakshmi78@gmail.com'
   });
-  if (!res.ok) throw new Error('Delivery failed');
-  const data = await res.json();
-  if (data.success !== 'true' && data.success !== true) throw new Error('Service rejected');
-  return data;
 }
 
-// 9. Hire Me 3-Step Modal
+// 10. Quick Inquiry Modal
 const hireModal = new bootstrap.Modal(document.getElementById('hireModal'));
 const hireStepChoose = document.getElementById('hireStepChoose');
 const hireStepForm = document.getElementById('hireStepForm');
@@ -355,9 +419,9 @@ const hireIntro = document.getElementById('hireIntro');
 const hireFormStatus = document.getElementById('hireFormStatus');
 
 const hireModes = {
-  hire: { tag: 'Hire Me', greeting: 'Ready to contribute from day one!', intro: 'Share your Full Stack / Java role details below.' },
-  opportunity: { tag: 'Opportunity', greeting: "Let's discuss your team!", intro: 'Share interview or role details to schedule a call.' },
-  collaborate: { tag: 'Collaborate', greeting: 'Excited to build together!', intro: 'Tell me about your web or AI project.' }
+  hire: { tag: 'Job Role', greeting: 'Share role details', intro: 'Let me know about the Full Stack or Java position.' },
+  opportunity: { tag: 'Interview / Call', greeting: 'Schedule a conversation', intro: 'Share timing or interview details below.' },
+  collaborate: { tag: 'Collaboration', greeting: 'Tell me about the project', intro: 'Share a brief overview of what you’re building.' }
 };
 
 function openHireModal() {
@@ -393,28 +457,38 @@ document.getElementById('hireContactForm').addEventListener('submit', async (e) 
   const btn = document.getElementById('hireSubmitBtn');
 
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
-    hireFormStatus.style.color = '#dc2626';
-    hireFormStatus.textContent = 'Please enter your name, valid email, and message.';
+    hireFormStatus.style.color = '#b91c1c';
+    hireFormStatus.textContent = 'Please enter your name, a valid email, and a message.';
     return;
   }
 
   btn.disabled = true;
   btn.textContent = 'Sending...';
   try {
-    await sendDirectEmail({ name, email, subject: `[Portfolio Hire Me] ${hireModeTag.textContent} — ${name}`, message });
-    hireFormStatus.style.color = '#16a34a';
-    hireFormStatus.textContent = 'Message sent directly to Mahalakshmi! Thank you.';
+    await sendEmailWithEmailJS({
+      name,
+      email,
+      subject: `[Portfolio] ${hireModeTag.textContent} — ${name}`,
+      message
+    });
+    hireFormStatus.style.color = '#15803d';
+    hireFormStatus.textContent = 'Message sent via EmailJS. Thank you!';
     e.target.reset();
-  } catch {
-    hireFormStatus.style.color = '#dc2626';
-    hireFormStatus.innerHTML = `Could not reach mail relay. <a href="mailto:chadalawadamahalakshmi78@gmail.com?subject=${encodeURIComponent(hireModeTag.textContent)}&body=${encodeURIComponent(message)}">Click to send via Email App</a>.`;
+  } catch (err) {
+    hireFormStatus.style.color = '#b91c1c';
+    const mailto = `mailto:chadalawadamahalakshmi78@gmail.com?subject=${encodeURIComponent(hireModeTag.textContent)}&body=${encodeURIComponent(message)}`;
+    if (err.code === 'EMAILJS_NOT_CONFIGURED') {
+      hireFormStatus.innerHTML = `EmailJS keys aren’t configured yet. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
+    } else {
+      hireFormStatus.innerHTML = `Could not send right now. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
+    }
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Send Directly to Mahalakshmi';
+    btn.textContent = 'Send Message';
   }
 });
 
-// Contact Form
+// Main Contact Form (EmailJS)
 document.getElementById('contactForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = document.getElementById('cName').value.trim();
@@ -425,21 +499,31 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
   const btn = document.getElementById('contactSubmitBtn');
 
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !subject || !message) {
-    status.style.color = '#dc2626';
-    status.textContent = 'Please fill all fields with a valid email.';
+    status.style.color = '#b91c1c';
+    status.textContent = 'Please fill all fields with a valid email address.';
     return;
   }
 
   btn.disabled = true;
   btn.textContent = 'Sending...';
   try {
-    await sendDirectEmail({ name, email, subject: `[Portfolio] ${subject}`, message });
-    status.style.color = '#16a34a';
-    status.textContent = 'Message delivered to Mahalakshmi’s inbox!';
+    await sendEmailWithEmailJS({
+      name,
+      email,
+      subject: `[Portfolio] ${subject}`,
+      message
+    });
+    status.style.color = '#15803d';
+    status.textContent = 'Message sent via EmailJS. Thank you!';
     e.target.reset();
-  } catch {
-    status.style.color = '#dc2626';
-    status.innerHTML = `Delivery failed. <a href="mailto:chadalawadamahalakshmi78@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}">Send via Email App instead</a>.`;
+  } catch (err) {
+    status.style.color = '#b91c1c';
+    const mailto = `mailto:chadalawadamahalakshmi78@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    if (err.code === 'EMAILJS_NOT_CONFIGURED') {
+      status.innerHTML = `EmailJS keys aren’t configured yet. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
+    } else {
+      status.innerHTML = `Could not send right now. <a href="${mailto}" style="text-decoration: underline;">Send via your email app instead</a>.`;
+    }
   } finally {
     btn.disabled = false;
     btn.textContent = 'Send Message';
@@ -467,26 +551,7 @@ document.querySelectorAll('.copy-phone-btn').forEach((btn) => {
   });
 });
 
-// Interactive 3D Tilt & Spotlight Glow on Desktop Cards
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.querySelectorAll('.tilt-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mx', `${x}px`);
-      card.style.setProperty('--my', `${y}px`);
-      const rx = ((y / rect.height) - 0.5) * -4;
-      const ry = ((x / rect.width) - 0.5) * 4;
-      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-}
-
-// 10. Floating Assistant
+// 11. Minimal FAQ Drawer
 const chatbotFab = document.getElementById('chatbotFab');
 const chatbotWindow = document.getElementById('chatbotWindow');
 const chatbotMessages = document.getElementById('chatbotMessages');
@@ -502,13 +567,13 @@ function replyToUser(text) {
   chatbotMessages.appendChild(userDiv);
 
   const lower = text.toLowerCase();
-  let reply = 'Email chadalawadamahalakshmi78@gmail.com or use the Contact / Hire Me form to message directly.';
+  let reply = 'Use the Contact form or email chadalawadamahalakshmi78@gmail.com directly.';
   if (lower.includes('skill') || lower.includes('java')) {
-    reply = 'Java, Spring Boot, React.js, Node.js, TypeScript, MySQL, MongoDB, Git, AWS.';
+    reply = 'Java, Spring Boot, React.js, Node.js, TypeScript, MySQL, MongoDB, Git, and AWS.';
   } else if (lower.includes('llm') || lower.includes('project')) {
-    reply = 'LLM-KGMQA (98% accuracy) & Flight Finder System (4-member Team Lead).';
+    reply = 'LLM-KGMQA (98% accuracy, 95% F1) and Flight Finder System (4-member Team Lead).';
   } else if (lower.includes('work') || lower.includes('open')) {
-    reply = 'Yes! Open to Full Stack / Java Developer roles.';
+    reply = 'Yes, open to Full Stack and Java Developer roles.';
   }
 
   setTimeout(() => {
@@ -517,10 +582,12 @@ function replyToUser(text) {
     botDiv.textContent = reply;
     chatbotMessages.appendChild(botDiv);
     chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-  }, 180);
+  }, 150);
 }
 
-document.querySelectorAll('.preset-chip').forEach((chip) => chip.addEventListener('click', () => replyToUser(chip.textContent)));
+document.querySelectorAll('.preset-chip').forEach((chip) =>
+  chip.addEventListener('click', () => replyToUser(chip.textContent))
+);
 document.getElementById('chatbotForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const val = chatbotInput.value.trim();
@@ -529,7 +596,7 @@ document.getElementById('chatbotForm').addEventListener('submit', (e) => {
   replyToUser(val);
 });
 
-// 11. Scroll Reveal
+// 12. Subtle Scroll Reveal
 const revealObserver = new IntersectionObserver(
   (entries) => entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add('visible'); }),
   { threshold: 0.08 }
