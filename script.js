@@ -4,9 +4,9 @@
 // account credentials from https://dashboard.emailjs.com/
 // =========================================================
 const EMAILJS_CONFIG = {
-  publicKey: 'YOUR_EMAILJS_PUBLIC_KEY',
-  serviceId: 'YOUR_EMAILJS_SERVICE_ID',
-  templateId: 'YOUR_EMAILJS_TEMPLATE_ID'
+  publicKey: 'Om1jVvyPJAyE_exwP',
+  serviceId: 'service_i8ft4re',
+  templateId: 'template_lckoejp'
 };
 
 const isEmailJSConfigured =
@@ -428,11 +428,15 @@ async function sendEmailWithEmailJS({ name, email, subject, message }) {
   }
 
   return emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+    name,
+    email,
+    subject,
+    message,
+    time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+    title: subject,
     from_name: name,
     from_email: email,
     reply_to: email,
-    subject,
-    message,
     to_email: 'chadalawadamahalakshmi78@gmail.com'
   });
 }
