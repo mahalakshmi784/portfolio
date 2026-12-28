@@ -121,7 +121,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const storyContent = {
   journey: {
     title: 'From coursework to full-stack apps',
-    text: 'I completed my B.Tech in Information Technology (8.3 CGPA) at Vignan’s Lara Institute and trained in Java Full Stack Development at Codegnan IT Solutions, building web apps with Java, React.js, HTML, CSS, JavaScript, and MySQL.'
+    text: 'I completed my B.Tech in Information Technology (8.3 CGPA) at Vignan’s Lara Institute of Technology & Science, Guntur, and trained in Java Full Stack Development at Codegnan IT Solutions—building web apps with Java, React.js, HTML, CSS, JavaScript, and MySQL.'
   },
   strengths: {
     title: 'Practical debugging and teamwork',
