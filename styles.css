@@ -768,13 +768,205 @@ a {
   gap: 1rem;
 }
 
+/* Hero Architectural Dot-Grid Texture */
+.hero-grid-bg {
+  position: relative;
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.hero-grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, var(--bg-canvas) 100%);
+  pointer-events: none;
+}
+
+.hero-grid-bg > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Infinite Smooth Tech Marquee Ribbon */
+.marquee-strip {
+  overflow: hidden;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  padding: 0.85rem 0;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  letter-spacing: 0.02em;
+}
+
+.marquee-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  opacity: 0.6;
+  display: inline-block;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Animated Project SVG Preview Banners */
+.project-visual {
+  height: 128px;
+  background-color: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  overflow: hidden;
+}
+
+.project-visual svg {
+  width: 100%;
+  height: 100%;
+  max-width: 340px;
+}
+
+.project-visual-modal {
+  height: 140px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.1rem;
+}
+
+.svg-line-dash {
+  stroke-dasharray: 5 5;
+  animation: dashFlow 2.6s linear infinite;
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -20; }
+}
+
+.svg-pulse-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.4s ease-in-out infinite;
+}
+
+.svg-pulse-node.delay-1 { animation-delay: 0.5s; }
+.svg-pulse-node.delay-2 { animation-delay: 1s; }
+.svg-pulse-node.delay-3 { animation-delay: 1.5s; }
+
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+.svg-plane-dot {
+  animation: planeGlide 3.2s ease-in-out infinite;
+}
+
+@keyframes planeGlide {
+  0% { offset-distance: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Scroll-Linked Timeline Progress Line */
 .timeline-line {
   position: absolute;
   left: 8px;
   top: 10px;
   bottom: 10px;
-  width: 1px;
-  background-color: var(--border-strong);
+  width: 2px;
+  background-color: var(--border-subtle);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.timeline-line-progress {
+  width: 100%;
+  height: 0%;
+  background-color: var(--accent);
+  border-radius: 99px;
+  transition: height 0.12s linear;
+}
+
+/* Currently Exploring Label & Resume PDF Iframe */
+.exploring-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent-deep);
+  align-self: center;
+  margin-right: 0.15rem;
+}
+
+.resume-frame-wrap {
+  width: 100%;
+  height: 68vh;
+  min-height: 420px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--bg-elevated);
+}
+
+.resume-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tactile Border Spotlight on Desktop Cards (Subtle 1px editorial glow) */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--gx, -50%) var(--gy, -50%), rgba(31, 111, 120, 0.45), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .svg-line-dash, .svg-pulse-node, .svg-plane-dot {
+    animation: none !important;
+  }
 }
 
 .timeline-item {

@@ -8,6 +8,12 @@
     name="description"
     content="Portfolio of Mahalakshmi Chadalawada — Full Stack Developer working with Java, React.js, Node.js, SQL, and web applications."
   />
+  <meta property="og:title" content="Mahalakshmi Chadalawada | Full Stack Developer" />
+  <meta property="og:description" content="B.Tech IT graduate (8.3 CGPA) building practical web applications with Java, React.js, Node.js, and SQL." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mahalakshmi Chadalawada | Full Stack Developer" />
+  <meta name="twitter:description" content="Full Stack Developer portfolio — Java, React.js, Node.js, SQL, and LLM-KGMQA." />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -102,7 +108,7 @@
 
   <main>
     <!-- Hero -->
-    <section id="home" class="hero-section">
+    <section id="home" class="hero-section hero-grid-bg">
       <div class="container">
         <div class="row align-items-center g-5">
           <div class="col-lg-7">
@@ -188,6 +194,40 @@
         </div>
       </div>
     </section>
+
+    <!-- Infinite Smooth Skills Marquee Ribbon -->
+    <div class="marquee-strip" aria-label="Technology highlights">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Java</span><i class="marquee-dot"></i>
+          <span>HTML5</span><i class="marquee-dot"></i>
+          <span>CSS3</span><i class="marquee-dot"></i>
+          <span>Bootstrap</span><i class="marquee-dot"></i>
+          <span>JavaScript</span><i class="marquee-dot"></i>
+          <span>React.js</span><i class="marquee-dot"></i>
+          <span>Node.js</span><i class="marquee-dot"></i>
+          <span>SQL &amp; MySQL</span><i class="marquee-dot"></i>
+          <span>MongoDB</span><i class="marquee-dot"></i>
+          <span>Python</span><i class="marquee-dot"></i>
+          <span>Git &amp; GitHub</span><i class="marquee-dot"></i>
+          <span>AWS</span><i class="marquee-dot"></i>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Java</span><i class="marquee-dot"></i>
+          <span>HTML5</span><i class="marquee-dot"></i>
+          <span>CSS3</span><i class="marquee-dot"></i>
+          <span>Bootstrap</span><i class="marquee-dot"></i>
+          <span>JavaScript</span><i class="marquee-dot"></i>
+          <span>React.js</span><i class="marquee-dot"></i>
+          <span>Node.js</span><i class="marquee-dot"></i>
+          <span>SQL &amp; MySQL</span><i class="marquee-dot"></i>
+          <span>MongoDB</span><i class="marquee-dot"></i>
+          <span>Python</span><i class="marquee-dot"></i>
+          <span>Git &amp; GitHub</span><i class="marquee-dot"></i>
+          <span>AWS</span><i class="marquee-dot"></i>
+        </div>
+      </div>
+    </div>
 
     <!-- What I Build / Focus Areas -->
     <section class="section-pad-sm border-top border-bottom border-subtle bg-alt-soft">
@@ -296,9 +336,16 @@
             </span>
             <div>
               <h3 class="h6 fw-semibold mb-1">Always ready to learn what your team needs</h3>
-              <p class="small text-muted-custom mb-0">
+              <p class="small text-muted-custom mb-2">
                 Don’t see a specific tool, framework, or tech stack your role requires? That’s never a barrier. With a strong foundation in programming fundamentals and problem solving, I pick up new technologies quickly and adapt smoothly to how your team works—so whatever skills you’re hiring for, I’m happy to learn them and start contributing effectively.
               </p>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <span class="exploring-label">Currently exploring:</span>
+                <span class="plain-chip">System Design Basics</span>
+                <span class="plain-chip">REST API Security</span>
+                <span class="plain-chip">Cloud Deployment</span>
+                <span class="plain-chip">Testing Practices</span>
+              </div>
             </div>
           </div>
         </div>
@@ -421,8 +468,10 @@
           <h2 class="section-title">Experience &amp; education</h2>
         </div>
 
-        <div class="timeline-wrapper reveal">
-          <div class="timeline-line" aria-hidden="true"></div>
+        <div class="timeline-wrapper reveal" id="timelineWrapper">
+          <div class="timeline-line" aria-hidden="true">
+            <div class="timeline-line-progress" id="timelineProgress"></div>
+          </div>
           <div class="timeline-item surface-card p-4 hover-lift">
             <span class="timeline-dot"></span>
             <span class="timeline-date">Trainee · Codegnan IT Solutions</span>
@@ -633,21 +682,25 @@
 
   <!-- Resume Preview Modal -->
   <div class="modal fade" id="resumeModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-      <div class="modal-content surface-card border-0 p-4">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content surface-card border-0 p-3 p-md-4">
         <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 border-bottom border-subtle pb-3 mb-3">
           <div>
-            <h4 class="h5 fw-semibold mb-1">Mahalakshmi Chadalawada</h4>
+            <h4 class="h5 fw-semibold mb-1">Mahalakshmi Chadalawada — Resume</h4>
             <p class="small text-muted-custom mb-0">Hyderabad · +91-9390979849 · chadalawadamahalakshmi78@gmail.com</p>
           </div>
           <div class="d-flex gap-2">
-            <a href="assets/Mahalakshmi_Chadalawada_FullStackDeveloper.pdf" download class="btn btn-primary-custom btn-sm">Download PDF</a>
+            <a href="assets/Mahalakshmi_Chadalawada_FullStackDeveloper.pdf" download="Mahalakshmi_Chadalawada_FullStackDeveloper.pdf" class="btn btn-primary-custom btn-sm">Download PDF</a>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
         </div>
-        <p class="small text-muted-custom"><strong>Summary:</strong> IT graduate (8.3 CGPA) working with Java, React.js, Node.js, SQL, and web application development.</p>
-        <p class="small text-muted-custom"><strong>Projects:</strong> LLM-KGMQA (98% accuracy, 95% F1) · Flight Finder System (4-member Team Lead).</p>
-        <p class="small text-muted-custom mb-0"><strong>Certifications:</strong> Java Full Stack Development (Codegnan) · Java &amp; Python (NPTEL).</p>
+        <div class="resume-frame-wrap">
+          <iframe
+            src="assets/Mahalakshmi_Chadalawada_FullStackDeveloper.pdf"
+            title="Mahalakshmi Chadalawada Resume PDF"
+            class="resume-iframe"
+          ></iframe>
+        </div>
       </div>
     </div>
   </div>

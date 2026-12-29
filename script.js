@@ -314,10 +314,49 @@ const worksGrid = document.getElementById('worksGrid');
 const projectModal = new bootstrap.Modal(document.getElementById('projectModal'));
 const projectModalBody = document.getElementById('projectModalBody');
 
+// Clean animated SVG visuals for project cards & modal
+function getProjectVisual(id) {
+  if (id === 'llm-kgmqa') {
+    return `
+      <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="48" y1="50" x2="292" y2="50" stroke="var(--accent)" stroke-width="1.5" class="svg-line-dash" opacity="0.65"/>
+        <circle cx="48" cy="50" r="16" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.8" class="svg-pulse-node"/>
+        <text x="48" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--ink-primary)">QRY</text>
+        <text x="48" y="80" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="var(--ink-muted)">Terms</text>
+
+        <circle cx="130" cy="50" r="16" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.8" class="svg-pulse-node delay-1"/>
+        <text x="130" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="var(--ink-primary)">ICD</text>
+        <text x="130" y="80" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="var(--ink-muted)">Mapping</text>
+
+        <circle cx="212" cy="50" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" class="svg-pulse-node delay-2"/>
+        <text x="212" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--accent-deep)">KG</text>
+        <text x="212" y="80" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="var(--ink-muted)">Graph</text>
+
+        <circle cx="292" cy="50" r="16" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8" class="svg-pulse-node delay-3"/>
+        <text x="292" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#FFFFFF">98%</text>
+        <text x="292" y="80" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="var(--ink-muted)">Answer</text>
+      </svg>
+    `;
+  }
+  return `
+    <svg viewBox="0 0 340 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path id="flightArc" d="M 48 68 Q 170 4 292 68" stroke="var(--accent)" stroke-width="1.8" class="svg-line-dash" fill="none" opacity="0.75"/>
+      <circle cx="48" cy="68" r="6" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="48" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-primary)">HYD</text>
+      <circle cx="292" cy="68" r="6" fill="var(--accent)"/>
+      <text x="292" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-primary)">BLR</text>
+      <circle r="5" fill="var(--accent)" class="svg-plane-dot" style="offset-path: path('M 48 68 Q 170 4 292 68');"/>
+      <rect x="132" y="58" width="76" height="22" rx="6" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
+      <text x="170" y="72.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--accent-deep)">JSON · Java</text>
+    </svg>
+  `;
+}
+
 function openProjectDetails(id) {
   const p = projectsData.find((item) => item.id === id);
   if (!p) return;
   projectModalBody.innerHTML = `
+    <div class="project-visual project-visual-modal">${getProjectVisual(p.id)}</div>
     <span class="mono-tag mb-2">${p.tag}</span>
     <h3 class="h4 fw-semibold mb-1">${p.title}</h3>
     <p class="text-muted-custom fw-medium mb-3">${p.subtitle} · ${p.metric}</p>
@@ -337,7 +376,8 @@ function renderProjects(filter = 'all') {
     .map(
       (p, i) => `
       <div class="col-md-6 reveal visible" style="--reveal-delay: ${i * 0.08}s;">
-        <article class="surface-card project-card" data-id="${p.id}">
+        <article class="surface-card card-glow project-card" data-id="${p.id}">
+          <div class="project-visual">${getProjectVisual(p.id)}</div>
           <div class="project-top">
             <span class="mono-tag">${p.tag}</span>
             <span class="font-monospace small text-muted-custom">${p.metric}</span>
@@ -361,6 +401,7 @@ function renderProjects(filter = 'all') {
   document.querySelectorAll('.project-card').forEach((card) => {
     card.addEventListener('click', () => openProjectDetails(card.dataset.id));
   });
+  bindCardGlow();
 }
 renderProjects();
 document.querySelectorAll('.open-project-modal').forEach((btn) =>
@@ -620,7 +661,37 @@ document.getElementById('chatbotForm').addEventListener('submit', (e) => {
   replyToUser(val);
 });
 
-// 11. Staggered Scroll Reveal
+// 11. Subtle 1px Border Spotlight on Desktop Cards
+function bindCardGlow() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.card-glow').forEach((card) => {
+    if (card.dataset.glowBound) return;
+    card.dataset.glowBound = '1';
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--gx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--gy', `${e.clientY - rect.top}px`);
+    });
+  });
+}
+bindCardGlow();
+
+// 12. Scroll-Linked Timeline Progress Line
+const timelineWrapper = document.getElementById('timelineWrapper');
+const timelineProgress = document.getElementById('timelineProgress');
+function updateTimelineLine() {
+  if (!timelineWrapper || !timelineProgress) return;
+  const rect = timelineWrapper.getBoundingClientRect();
+  const winH = window.innerHeight;
+  const total = rect.height + winH * 0.25;
+  const progressed = Math.min(Math.max(winH * 0.7 - rect.top, 0), total);
+  const pct = Math.min(Math.max((progressed / Math.max(rect.height, 1)) * 100, 0), 100);
+  timelineProgress.style.height = `${pct}%`;
+}
+window.addEventListener('scroll', updateTimelineLine, { passive: true });
+updateTimelineLine();
+
+// 13. Staggered Scroll Reveal
 document.querySelectorAll('.stagger-group').forEach((group) => {
   group.querySelectorAll('.reveal').forEach((el, idx) => {
     el.style.setProperty('--reveal-delay', `${idx * 0.08}s`);
